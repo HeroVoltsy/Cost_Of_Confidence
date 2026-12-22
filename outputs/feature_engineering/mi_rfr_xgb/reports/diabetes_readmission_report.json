@@ -1,0 +1,50 @@
+{
+    "dataset": "diabetes_readmission",
+    "source": "/kaggle/working/wave_confidence/data/raw/diabetes_readmission/diabetic_data.csv",
+    "rows_after_duplicate_removal": 101766,
+    "original_columns": 50,
+    "features_after_encoding": 1703,
+    "exact_duplicates_removed": 0,
+    "excluded_features": [
+        "patient_nbr",
+        "examide",
+        "citoglipton"
+    ],
+    "target": "readmitted",
+    "split_type": "patient_group_disjoint",
+    "training_rows": 81278,
+    "testing_rows": 20488,
+    "training_prevalence": 0.4593493934397992,
+    "testing_prevalence": 0.4669562670831706,
+    "teacher_target_metrics": {
+        "roc_auc": 0.7200485920879531,
+        "average_precision": 0.6809064507267775,
+        "brier_score": 0.21935843750229497,
+        "log_loss": 0.6295726324663142,
+        "accuracy": 0.6552616165560328
+    },
+    "student_target_metrics": {
+        "roc_auc": 0.7162736452690482,
+        "average_precision": 0.6790646875254407,
+        "brier_score": 0.2196641654172124,
+        "log_loss": 0.6301195457092535,
+        "accuracy": 0.6507711831315892
+    },
+    "surrogate_fidelity": {
+        "r2": 0.9374054507618229,
+        "mae": 0.02155336824418189,
+        "rmse": 0.02739290559388356
+    },
+    "top_10_features": [
+        "num__number_inpatient",
+        "num__discharge_disposition_id",
+        "num__encounter_id",
+        "num__number_emergency",
+        "num__admission_source_id",
+        "num__number_diagnoses",
+        "num__number_outpatient",
+        "num__diag_1",
+        "num__num_medications",
+        "cat__diabetesMed_No"
+    ]
+}

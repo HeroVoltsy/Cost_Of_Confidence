@@ -1,0 +1,16 @@
+dataset,filename,extension,size_bytes
+"adult","adult.test","test",2003153
+"adult","Index","Index",140
+"adult","dataset.zip","zip",620237
+"adult","adult.data","data",3974305
+"adult","old.adult.names","names",4267
+"adult","adult.names","names",5229
+"bank_marketing","dataset.zip","zip",1023843
+"bank_marketing","bank.zip","zip",579043
+"bank_marketing","bank-additional.zip","zip",444572
+"breast_cancer","dataset.zip","zip",51284
+"breast_cancer","wdbc.names","names",4708
+"breast_cancer","wdbc.data","data",124103
+"diabetes_readmission","dataset.zip","zip",3170254
+"diabetes_readmission","IDS_mapping.csv","csv",2547
+"diabetes_readmission","diabetic_data.csv","csv",19159383

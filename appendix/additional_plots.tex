@@ -1,0 +1,1738 @@
+\section{Additional Experimental Visualizations}
+\label{app:additional_visualizations}
+
+This appendix provides an expanded visual record of the experiments conducted in WAVE. The figures supplement the principal results and provide additional detail concerning predictive performance, feature attribution, controlled perturbations, and statistical diagnostics.
+
+\subsection{Supplementary Predictive Performance}
+
+This section presents model-level predictive performance visualizations across the four datasets. Individual receiver operating characteristic curves, precision--recall curves, confusion matrices, and supplementary metric comparisons are provided to document differences in classifier behaviour.
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_accuracy_comparison.png}
+        \caption{Adult: Accuracy Comparison}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_accuracy_comparison_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_catboost_confusion_matrix.png}
+        \caption{Adult: Catboost Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_catboost_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_1}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_catboost_pr.png}
+        \caption{Adult: Catboost Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_catboost_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_catboost_roc.png}
+        \caption{Adult: Catboost Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_catboost_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_2}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_combined_roc.png}
+        \caption{Adult: Combined Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_combined_roc_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_extra_trees_confusion_matrix.png}
+        \caption{Adult: Extra Trees Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_extra_trees_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_3}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_extra_trees_pr.png}
+        \caption{Adult: Extra Trees Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_extra_trees_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_extra_trees_roc.png}
+        \caption{Adult: Extra Trees Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_extra_trees_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_4}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_f1_comparison.png}
+        \caption{Adult: F1 Comparison}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_f1_comparison_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_lightgbm_confusion_matrix.png}
+        \caption{Adult: Lightgbm Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_lightgbm_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_5}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_lightgbm_pr.png}
+        \caption{Adult: Lightgbm Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_lightgbm_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_lightgbm_roc.png}
+        \caption{Adult: Lightgbm Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_lightgbm_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_6}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_logistic_regression_confusion_matrix.png}
+        \caption{Adult: Logistic Regression Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_logistic_regression_confusion_matrix_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_logistic_regression_pr.png}
+        \caption{Adult: Logistic Regression Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_logistic_regression_pr_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_7}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_logistic_regression_roc.png}
+        \caption{Adult: Logistic Regression Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_logistic_regression_roc_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_random_forest_confusion_matrix.png}
+        \caption{Adult: Random Forest Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_random_forest_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_8}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_random_forest_pr.png}
+        \caption{Adult: Random Forest Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_random_forest_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_random_forest_roc.png}
+        \caption{Adult: Random Forest Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_random_forest_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_9}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_roc_auc_comparison.png}
+        \caption{Adult: Roc Auc Comparison}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_roc_auc_comparison_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_xgboost_confusion_matrix.png}
+        \caption{Adult: Xgboost Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_xgboost_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_10}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_xgboost_pr.png}
+        \caption{Adult: Xgboost Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_xgboost_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/adult_xgboost_roc.png}
+        \caption{Adult: Xgboost Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_adult_xgboost_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_11}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_accuracy_comparison.png}
+        \caption{Bank Marketing: Accuracy Comparison}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_accuracy_comparison_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_catboost_confusion_matrix.png}
+        \caption{Bank Marketing: Catboost Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_catboost_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_12}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_catboost_pr.png}
+        \caption{Bank Marketing: Catboost Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_catboost_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_catboost_roc.png}
+        \caption{Bank Marketing: Catboost Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_catboost_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_13}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_combined_roc.png}
+        \caption{Bank Marketing: Combined Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_combined_roc_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_extra_trees_confusion_matrix.png}
+        \caption{Bank Marketing: Extra Trees Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_extra_trees_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_14}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_extra_trees_pr.png}
+        \caption{Bank Marketing: Extra Trees Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_extra_trees_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_extra_trees_roc.png}
+        \caption{Bank Marketing: Extra Trees Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_extra_trees_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_15}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_f1_comparison.png}
+        \caption{Bank Marketing: F1 Comparison}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_f1_comparison_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_lightgbm_confusion_matrix.png}
+        \caption{Bank Marketing: Lightgbm Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_lightgbm_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_16}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_lightgbm_pr.png}
+        \caption{Bank Marketing: Lightgbm Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_lightgbm_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_lightgbm_roc.png}
+        \caption{Bank Marketing: Lightgbm Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_lightgbm_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_17}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_logistic_regression_confusion_matrix.png}
+        \caption{Bank Marketing: Logistic Regression Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_logistic_regression_confusion_matrix_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_logistic_regression_pr.png}
+        \caption{Bank Marketing: Logistic Regression Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_logistic_regression_pr_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_18}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_logistic_regression_roc.png}
+        \caption{Bank Marketing: Logistic Regression Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_logistic_regression_roc_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_random_forest_confusion_matrix.png}
+        \caption{Bank Marketing: Random Forest Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_random_forest_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_19}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_random_forest_pr.png}
+        \caption{Bank Marketing: Random Forest Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_random_forest_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_random_forest_roc.png}
+        \caption{Bank Marketing: Random Forest Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_random_forest_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_20}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_roc_auc_comparison.png}
+        \caption{Bank Marketing: Roc Auc Comparison}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_roc_auc_comparison_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_xgboost_confusion_matrix.png}
+        \caption{Bank Marketing: Xgboost Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_xgboost_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_21}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_xgboost_pr.png}
+        \caption{Bank Marketing: Xgboost Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_xgboost_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/bank_marketing_xgboost_roc.png}
+        \caption{Bank Marketing: Xgboost Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_bank_marketing_xgboost_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_22}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_accuracy_comparison.png}
+        \caption{Breast Cancer: Accuracy Comparison}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_accuracy_comparison_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_catboost_confusion_matrix.png}
+        \caption{Breast Cancer: Catboost Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_catboost_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_23}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_catboost_pr.png}
+        \caption{Breast Cancer: Catboost Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_catboost_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_catboost_roc.png}
+        \caption{Breast Cancer: Catboost Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_catboost_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_24}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_combined_roc.png}
+        \caption{Breast Cancer: Combined Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_combined_roc_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_extra_trees_confusion_matrix.png}
+        \caption{Breast Cancer: Extra Trees Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_extra_trees_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_25}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_extra_trees_pr.png}
+        \caption{Breast Cancer: Extra Trees Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_extra_trees_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_extra_trees_roc.png}
+        \caption{Breast Cancer: Extra Trees Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_extra_trees_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_26}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_f1_comparison.png}
+        \caption{Breast Cancer: F1 Comparison}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_f1_comparison_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_lightgbm_confusion_matrix.png}
+        \caption{Breast Cancer: Lightgbm Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_lightgbm_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_27}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_lightgbm_pr.png}
+        \caption{Breast Cancer: Lightgbm Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_lightgbm_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_lightgbm_roc.png}
+        \caption{Breast Cancer: Lightgbm Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_lightgbm_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_28}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_logistic_regression_confusion_matrix.png}
+        \caption{Breast Cancer: Logistic Regression Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_logistic_regression_confusion_matrix_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_logistic_regression_pr.png}
+        \caption{Breast Cancer: Logistic Regression Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_logistic_regression_pr_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_29}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_logistic_regression_roc.png}
+        \caption{Breast Cancer: Logistic Regression Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_logistic_regression_roc_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_random_forest_confusion_matrix.png}
+        \caption{Breast Cancer: Random Forest Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_random_forest_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_30}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_random_forest_pr.png}
+        \caption{Breast Cancer: Random Forest Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_random_forest_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_random_forest_roc.png}
+        \caption{Breast Cancer: Random Forest Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_random_forest_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_31}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_roc_auc_comparison.png}
+        \caption{Breast Cancer: Roc Auc Comparison}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_roc_auc_comparison_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_xgboost_confusion_matrix.png}
+        \caption{Breast Cancer: Xgboost Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_xgboost_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_32}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_xgboost_pr.png}
+        \caption{Breast Cancer: Xgboost Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_xgboost_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/breast_cancer_xgboost_roc.png}
+        \caption{Breast Cancer: Xgboost Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_breast_cancer_xgboost_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_33}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_accuracy_comparison.png}
+        \caption{Diabetes Readmission: Accuracy Comparison}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_accuracy_comparison_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_catboost_confusion_matrix.png}
+        \caption{Diabetes Readmission: Catboost Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_catboost_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_34}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_catboost_pr.png}
+        \caption{Diabetes Readmission: Catboost Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_catboost_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_catboost_roc.png}
+        \caption{Diabetes Readmission: Catboost Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_catboost_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_35}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_combined_roc.png}
+        \caption{Diabetes Readmission: Combined Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_combined_roc_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_extra_trees_confusion_matrix.png}
+        \caption{Diabetes Readmission: Extra Trees Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_extra_trees_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_36}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_extra_trees_pr.png}
+        \caption{Diabetes Readmission: Extra Trees Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_extra_trees_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_extra_trees_roc.png}
+        \caption{Diabetes Readmission: Extra Trees Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_extra_trees_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_37}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_f1_comparison.png}
+        \caption{Diabetes Readmission: F1 Comparison}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_f1_comparison_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_lightgbm_confusion_matrix.png}
+        \caption{Diabetes Readmission: Lightgbm Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_lightgbm_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_38}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_lightgbm_pr.png}
+        \caption{Diabetes Readmission: Lightgbm Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_lightgbm_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_lightgbm_roc.png}
+        \caption{Diabetes Readmission: Lightgbm Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_lightgbm_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_39}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_logistic_regression_confusion_matrix.png}
+        \caption{Diabetes Readmission: Logistic Regression Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_logistic_regression_confusion_matrix_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_logistic_regression_pr.png}
+        \caption{Diabetes Readmission: Logistic Regression Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_logistic_regression_pr_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_40}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_logistic_regression_roc.png}
+        \caption{Diabetes Readmission: Logistic Regression Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_logistic_regression_roc_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_random_forest_confusion_matrix.png}
+        \caption{Diabetes Readmission: Random Forest Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_random_forest_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_41}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_random_forest_pr.png}
+        \caption{Diabetes Readmission: Random Forest Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_random_forest_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_random_forest_roc.png}
+        \caption{Diabetes Readmission: Random Forest Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_random_forest_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_42}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_roc_auc_comparison.png}
+        \caption{Diabetes Readmission: Roc Auc Comparison}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_roc_auc_comparison_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_xgboost_confusion_matrix.png}
+        \caption{Diabetes Readmission: Xgboost Confusion Matrix}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_xgboost_confusion_matrix_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_43}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_xgboost_pr.png}
+        \caption{Diabetes Readmission: Xgboost Pr}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_xgboost_pr_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/plots/diabetes_readmission_xgboost_roc.png}
+        \caption{Diabetes Readmission: Xgboost Roc}
+        \label{fig:app_outputs_model_benchmarking_plots_diabetes_readmission_xgboost_roc_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Predictive Performance.}
+    \label{fig:app_group_1_44}
+\end{figure}
+
+\clearpage
+
+\subsection{Supplementary Feature-Importance Analysis}
+
+These figures provide additional model-specific feature importance results. They illustrate differences in predictor rankings across datasets and learning algorithms. Feature importance is model-dependent and does not establish causal influence.
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/feature_engineering/mi_rfr_xgb/plots/adult_importance.png}
+        \caption{Adult: Importance}
+        \label{fig:app_outputs_feature_engineering_mi_rfr_xgb_plots_adult_importance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/feature_engineering/mi_rfr_xgb/plots/bank_marketing_importance.png}
+        \caption{Bank Marketing: Importance}
+        \label{fig:app_outputs_feature_engineering_mi_rfr_xgb_plots_bank_marketing_importance_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Feature-Importance Analysis.}
+    \label{fig:app_group_2_1}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/feature_engineering/mi_rfr_xgb/plots/breast_cancer_importance.png}
+        \caption{Breast Cancer: Importance}
+        \label{fig:app_outputs_feature_engineering_mi_rfr_xgb_plots_breast_cancer_importance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/feature_engineering/mi_rfr_xgb/plots/diabetes_readmission_importance.png}
+        \caption{Diabetes Readmission: Importance}
+        \label{fig:app_outputs_feature_engineering_mi_rfr_xgb_plots_diabetes_readmission_importance_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Feature-Importance Analysis.}
+    \label{fig:app_group_2_2}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/adult_catboost_importance.png}
+        \caption{Adult: Catboost Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_adult_catboost_importance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/adult_extra_trees_importance.png}
+        \caption{Adult: Extra Trees Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_adult_extra_trees_importance_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Feature-Importance Analysis.}
+    \label{fig:app_group_2_3}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/adult_lightgbm_importance.png}
+        \caption{Adult: Lightgbm Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_adult_lightgbm_importance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/adult_logistic_regression_importance.png}
+        \caption{Adult: Logistic Regression Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_adult_logistic_regression_importance_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Feature-Importance Analysis.}
+    \label{fig:app_group_2_4}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/adult_random_forest_importance.png}
+        \caption{Adult: Random Forest Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_adult_random_forest_importance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/adult_xgboost_importance.png}
+        \caption{Adult: Xgboost Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_adult_xgboost_importance_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Feature-Importance Analysis.}
+    \label{fig:app_group_2_5}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/bank_marketing_catboost_importance.png}
+        \caption{Bank Marketing: Catboost Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_bank_marketing_catboost_importance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/bank_marketing_extra_trees_importance.png}
+        \caption{Bank Marketing: Extra Trees Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_bank_marketing_extra_trees_importance_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Feature-Importance Analysis.}
+    \label{fig:app_group_2_6}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/bank_marketing_lightgbm_importance.png}
+        \caption{Bank Marketing: Lightgbm Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_bank_marketing_lightgbm_importance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/bank_marketing_logistic_regression_importance.png}
+        \caption{Bank Marketing: Logistic Regression Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_bank_marketing_logistic_regression_importance_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Feature-Importance Analysis.}
+    \label{fig:app_group_2_7}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/bank_marketing_random_forest_importance.png}
+        \caption{Bank Marketing: Random Forest Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_bank_marketing_random_forest_importance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/bank_marketing_xgboost_importance.png}
+        \caption{Bank Marketing: Xgboost Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_bank_marketing_xgboost_importance_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Feature-Importance Analysis.}
+    \label{fig:app_group_2_8}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/breast_cancer_catboost_importance.png}
+        \caption{Breast Cancer: Catboost Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_breast_cancer_catboost_importance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/breast_cancer_extra_trees_importance.png}
+        \caption{Breast Cancer: Extra Trees Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_breast_cancer_extra_trees_importance_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Feature-Importance Analysis.}
+    \label{fig:app_group_2_9}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/breast_cancer_lightgbm_importance.png}
+        \caption{Breast Cancer: Lightgbm Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_breast_cancer_lightgbm_importance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/breast_cancer_logistic_regression_importance.png}
+        \caption{Breast Cancer: Logistic Regression Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_breast_cancer_logistic_regression_importance_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Feature-Importance Analysis.}
+    \label{fig:app_group_2_10}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/breast_cancer_random_forest_importance.png}
+        \caption{Breast Cancer: Random Forest Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_breast_cancer_random_forest_importance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/breast_cancer_xgboost_importance.png}
+        \caption{Breast Cancer: Xgboost Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_breast_cancer_xgboost_importance_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Feature-Importance Analysis.}
+    \label{fig:app_group_2_11}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/diabetes_readmission_catboost_importance.png}
+        \caption{Diabetes Readmission: Catboost Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_diabetes_readmission_catboost_importance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/diabetes_readmission_extra_trees_importance.png}
+        \caption{Diabetes Readmission: Extra Trees Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_diabetes_readmission_extra_trees_importance_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Feature-Importance Analysis.}
+    \label{fig:app_group_2_12}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/diabetes_readmission_lightgbm_importance.png}
+        \caption{Diabetes Readmission: Lightgbm Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_diabetes_readmission_lightgbm_importance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/diabetes_readmission_logistic_regression_importance.png}
+        \caption{Diabetes Readmission: Logistic Regression Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_diabetes_readmission_logistic_regression_importance_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Feature-Importance Analysis.}
+    \label{fig:app_group_2_13}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/diabetes_readmission_random_forest_importance.png}
+        \caption{Diabetes Readmission: Random Forest Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_diabetes_readmission_random_forest_importance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/model_benchmarking/feature_importance/diabetes_readmission_xgboost_importance.png}
+        \caption{Diabetes Readmission: Xgboost Importance}
+        \label{fig:app_outputs_model_benchmarking_feature_importance_diabetes_readmission_xgboost_importance_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary Feature-Importance Analysis.}
+    \label{fig:app_group_2_14}
+\end{figure}
+
+\clearpage
+
+\subsection{Supplementary SHAP Explanations}
+
+The following figures extend the SHAP analyses reported in the main manuscript. Both global importance summaries and observation-level attribution distributions are included where available. These explanations describe model behaviour under the selected attribution procedure and should not be interpreted as causal effects.
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/adult_catboost_shap_bar.png}
+        \caption{Adult: Catboost Shap Bar}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_adult_catboost_shap_bar_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/adult_catboost_shap_beeswarm.png}
+        \caption{Adult: Catboost Shap Beeswarm}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_adult_catboost_shap_beeswarm_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary SHAP Explanations.}
+    \label{fig:app_group_3_1}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/adult_lightgbm_shap_bar.png}
+        \caption{Adult: Lightgbm Shap Bar}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_adult_lightgbm_shap_bar_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/adult_lightgbm_shap_beeswarm.png}
+        \caption{Adult: Lightgbm Shap Beeswarm}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_adult_lightgbm_shap_beeswarm_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary SHAP Explanations.}
+    \label{fig:app_group_3_2}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/adult_logistic_regression_shap_bar.png}
+        \caption{Adult: Logistic Regression Shap Bar}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_adult_logistic_regression_shap_bar_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/adult_logistic_regression_shap_beeswarm.png}
+        \caption{Adult: Logistic Regression Shap Beeswarm}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_adult_logistic_regression_shap_beeswarm_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary SHAP Explanations.}
+    \label{fig:app_group_3_3}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/adult_xgboost_shap_bar.png}
+        \caption{Adult: Xgboost Shap Bar}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_adult_xgboost_shap_bar_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/bank_marketing_catboost_shap_bar.png}
+        \caption{Bank Marketing: Catboost Shap Bar}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_bank_marketing_catboost_shap_bar_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary SHAP Explanations.}
+    \label{fig:app_group_3_4}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/bank_marketing_catboost_shap_beeswarm.png}
+        \caption{Bank Marketing: Catboost Shap Beeswarm}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_bank_marketing_catboost_shap_beeswarm_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/bank_marketing_lightgbm_shap_bar.png}
+        \caption{Bank Marketing: Lightgbm Shap Bar}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_bank_marketing_lightgbm_shap_bar_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary SHAP Explanations.}
+    \label{fig:app_group_3_5}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/bank_marketing_lightgbm_shap_beeswarm.png}
+        \caption{Bank Marketing: Lightgbm Shap Beeswarm}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_bank_marketing_lightgbm_shap_beeswarm_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/bank_marketing_logistic_regression_shap_bar.png}
+        \caption{Bank Marketing: Logistic Regression Shap Bar}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_bank_marketing_logistic_regression_shap_bar_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary SHAP Explanations.}
+    \label{fig:app_group_3_6}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/bank_marketing_logistic_regression_shap_beeswarm.png}
+        \caption{Bank Marketing: Logistic Regression Shap Beeswarm}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_bank_marketing_logistic_regression_shap_beeswarm_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/bank_marketing_xgboost_shap_bar.png}
+        \caption{Bank Marketing: Xgboost Shap Bar}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_bank_marketing_xgboost_shap_bar_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary SHAP Explanations.}
+    \label{fig:app_group_3_7}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/breast_cancer_catboost_shap_bar.png}
+        \caption{Breast Cancer: Catboost Shap Bar}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_breast_cancer_catboost_shap_bar_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/breast_cancer_lightgbm_shap_bar.png}
+        \caption{Breast Cancer: Lightgbm Shap Bar}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_breast_cancer_lightgbm_shap_bar_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary SHAP Explanations.}
+    \label{fig:app_group_3_8}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/breast_cancer_lightgbm_shap_beeswarm.png}
+        \caption{Breast Cancer: Lightgbm Shap Beeswarm}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_breast_cancer_lightgbm_shap_beeswarm_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/breast_cancer_logistic_regression_shap_bar.png}
+        \caption{Breast Cancer: Logistic Regression Shap Bar}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_breast_cancer_logistic_regression_shap_bar_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary SHAP Explanations.}
+    \label{fig:app_group_3_9}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/breast_cancer_logistic_regression_shap_beeswarm.png}
+        \caption{Breast Cancer: Logistic Regression Shap Beeswarm}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_breast_cancer_logistic_regression_shap_beeswarm_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/breast_cancer_xgboost_shap_bar.png}
+        \caption{Breast Cancer: Xgboost Shap Bar}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_breast_cancer_xgboost_shap_bar_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary SHAP Explanations.}
+    \label{fig:app_group_3_10}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/breast_cancer_xgboost_shap_beeswarm.png}
+        \caption{Breast Cancer: Xgboost Shap Beeswarm}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_breast_cancer_xgboost_shap_beeswarm_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/diabetes_readmission_catboost_shap_bar.png}
+        \caption{Diabetes Readmission: Catboost Shap Bar}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_diabetes_readmission_catboost_shap_bar_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary SHAP Explanations.}
+    \label{fig:app_group_3_11}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/diabetes_readmission_catboost_shap_beeswarm.png}
+        \caption{Diabetes Readmission: Catboost Shap Beeswarm}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_diabetes_readmission_catboost_shap_beeswarm_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/diabetes_readmission_lightgbm_shap_bar.png}
+        \caption{Diabetes Readmission: Lightgbm Shap Bar}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_diabetes_readmission_lightgbm_shap_bar_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary SHAP Explanations.}
+    \label{fig:app_group_3_12}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/diabetes_readmission_logistic_regression_shap_bar.png}
+        \caption{Diabetes Readmission: Logistic Regression Shap Bar}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_diabetes_readmission_logistic_regression_shap_bar_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/diabetes_readmission_logistic_regression_shap_beeswarm.png}
+        \caption{Diabetes Readmission: Logistic Regression Shap Beeswarm}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_diabetes_readmission_logistic_regression_shap_beeswarm_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary SHAP Explanations.}
+    \label{fig:app_group_3_13}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/diabetes_readmission_xgboost_shap_bar.png}
+        \caption{Diabetes Readmission: Xgboost Shap Bar}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_diabetes_readmission_xgboost_shap_bar_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/explainability/shap_analysis/plots/diabetes_readmission_xgboost_shap_beeswarm.png}
+        \caption{Diabetes Readmission: Xgboost Shap Beeswarm}
+        \label{fig:app_outputs_explainability_shap_analysis_plots_diabetes_readmission_xgboost_shap_beeswarm_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Supplementary SHAP Explanations.}
+    \label{fig:app_group_3_14}
+\end{figure}
+
+\clearpage
+
+\subsection{Noise and Missingness Perturbations}
+
+This section presents supplementary sensitivity analyses under controlled noise and missingness perturbations. The figures characterize model responses to the implemented input degradation conditions and do not establish generalization to arbitrary real-world distribution shifts.
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/stress_testing/adult_missingness_stress.png}
+        \caption{Adult: Missingness Stress}
+        \label{fig:app_outputs_stress_testing_adult_missingness_stress_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/stress_testing/adult_noise_stress.png}
+        \caption{Adult: Noise Stress}
+        \label{fig:app_outputs_stress_testing_adult_noise_stress_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Noise and Missingness Perturbations.}
+    \label{fig:app_group_4_1}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/stress_testing/bank_marketing_missingness_stress.png}
+        \caption{Bank Marketing: Missingness Stress}
+        \label{fig:app_outputs_stress_testing_bank_marketing_missingness_stress_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/stress_testing/bank_marketing_noise_stress.png}
+        \caption{Bank Marketing: Noise Stress}
+        \label{fig:app_outputs_stress_testing_bank_marketing_noise_stress_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Noise and Missingness Perturbations.}
+    \label{fig:app_group_4_2}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/stress_testing/breast_cancer_missingness_stress.png}
+        \caption{Breast Cancer: Missingness Stress}
+        \label{fig:app_outputs_stress_testing_breast_cancer_missingness_stress_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/stress_testing/breast_cancer_noise_stress.png}
+        \caption{Breast Cancer: Noise Stress}
+        \label{fig:app_outputs_stress_testing_breast_cancer_noise_stress_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Noise and Missingness Perturbations.}
+    \label{fig:app_group_4_3}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/stress_testing/diabetes_readmission_missingness_stress.png}
+        \caption{Diabetes Readmission: Missingness Stress}
+        \label{fig:app_outputs_stress_testing_diabetes_readmission_missingness_stress_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/stress_testing/diabetes_readmission_noise_stress.png}
+        \caption{Diabetes Readmission: Noise Stress}
+        \label{fig:app_outputs_stress_testing_diabetes_readmission_noise_stress_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Noise and Missingness Perturbations.}
+    \label{fig:app_group_4_4}
+\end{figure}
+
+\clearpage
+
+\subsection{Categorical Perturbation Experiments}
+
+These visualizations document classifier sensitivity to controlled changes in categorical input information. The results are specific to the implemented perturbation procedures and severity conditions.
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/stress_testing/adult_categorical_stress.png}
+        \caption{Adult: Categorical Stress}
+        \label{fig:app_outputs_stress_testing_adult_categorical_stress_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/stress_testing/bank_marketing_categorical_stress.png}
+        \caption{Bank Marketing: Categorical Stress}
+        \label{fig:app_outputs_stress_testing_bank_marketing_categorical_stress_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Categorical Perturbation Experiments.}
+    \label{fig:app_group_5_1}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/stress_testing/breast_cancer_categorical_stress.png}
+        \caption{Breast Cancer: Categorical Stress}
+        \label{fig:app_outputs_stress_testing_breast_cancer_categorical_stress_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/stress_testing/diabetes_readmission_categorical_stress.png}
+        \caption{Diabetes Readmission: Categorical Stress}
+        \label{fig:app_outputs_stress_testing_diabetes_readmission_categorical_stress_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Categorical Perturbation Experiments.}
+    \label{fig:app_group_5_2}
+\end{figure}
+
+\clearpage
+
+\subsection{Information Destruction and Feature Dependency}
+
+These experiments examine changes in model behaviour when predictive information is removed or feature dependencies are disrupted. They provide supplementary evidence about sensitivity to input information and structure, without independently establishing causal relationships.
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/statistical_analysis/impossibility_testing/adult_feature_dependency.png}
+        \caption{Adult: Feature Dependency}
+        \label{fig:app_outputs_statistical_analysis_impossibility_testing_adult_feature_dependency_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/statistical_analysis/impossibility_testing/adult_information_destruction.png}
+        \caption{Adult: Information Destruction}
+        \label{fig:app_outputs_statistical_analysis_impossibility_testing_adult_information_destruction_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Information Destruction and Feature Dependency.}
+    \label{fig:app_group_6_1}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/statistical_analysis/impossibility_testing/bank_marketing_feature_dependency.png}
+        \caption{Bank Marketing: Feature Dependency}
+        \label{fig:app_outputs_statistical_analysis_impossibility_testing_bank_marketing_feature_dependency_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/statistical_analysis/impossibility_testing/bank_marketing_information_destruction.png}
+        \caption{Bank Marketing: Information Destruction}
+        \label{fig:app_outputs_statistical_analysis_impossibility_testing_bank_marketing_information_destruction_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Information Destruction and Feature Dependency.}
+    \label{fig:app_group_6_2}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/statistical_analysis/impossibility_testing/breast_cancer_feature_dependency.png}
+        \caption{Breast Cancer: Feature Dependency}
+        \label{fig:app_outputs_statistical_analysis_impossibility_testing_breast_cancer_feature_dependency_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/statistical_analysis/impossibility_testing/breast_cancer_information_destruction.png}
+        \caption{Breast Cancer: Information Destruction}
+        \label{fig:app_outputs_statistical_analysis_impossibility_testing_breast_cancer_information_destruction_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Information Destruction and Feature Dependency.}
+    \label{fig:app_group_6_3}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/statistical_analysis/impossibility_testing/diabetes_readmission_feature_dependency.png}
+        \caption{Diabetes Readmission: Feature Dependency}
+        \label{fig:app_outputs_statistical_analysis_impossibility_testing_diabetes_readmission_feature_dependency_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/statistical_analysis/impossibility_testing/diabetes_readmission_information_destruction.png}
+        \caption{Diabetes Readmission: Information Destruction}
+        \label{fig:app_outputs_statistical_analysis_impossibility_testing_diabetes_readmission_information_destruction_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Information Destruction and Feature Dependency.}
+    \label{fig:app_group_6_4}
+\end{figure}
+
+\clearpage
+
+\subsection{Exploratory Data Analysis and OLS Diagnostics}
+
+The following figures supplement the exploratory data analysis and linear probability model diagnostics. They include model summaries, multicollinearity diagnostics, residual-test summaries, influence and leverage summaries, and effective-rank assessments. These diagnostics concern the fitted linear models and should not be interpreted as assumptions or diagnostics for every classifier.
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/adult_max_cooks_distance.png}
+        \caption{Adult: Max Cooks Distance}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_adult_max_cooks_distance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/adult_max_leverage.png}
+        \caption{Adult: Max Leverage}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_adult_max_leverage_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Exploratory Data Analysis and OLS Diagnostics.}
+    \label{fig:app_group_7_1}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/adult_ols_model_summary.png}
+        \caption{Adult: Ols Model Summary}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_adult_ols_model_summary_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/adult_vif_diagnostics.png}
+        \caption{Adult: Vif Diagnostics}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_adult_vif_diagnostics_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Exploratory Data Analysis and OLS Diagnostics.}
+    \label{fig:app_group_7_2}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/bank_marketing_max_cooks_distance.png}
+        \caption{Bank Marketing: Max Cooks Distance}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_bank_marketing_max_cooks_distance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/bank_marketing_max_leverage.png}
+        \caption{Bank Marketing: Max Leverage}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_bank_marketing_max_leverage_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Exploratory Data Analysis and OLS Diagnostics.}
+    \label{fig:app_group_7_3}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/bank_marketing_ols_model_summary.png}
+        \caption{Bank Marketing: Ols Model Summary}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_bank_marketing_ols_model_summary_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/bank_marketing_vif_diagnostics.png}
+        \caption{Bank Marketing: Vif Diagnostics}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_bank_marketing_vif_diagnostics_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Exploratory Data Analysis and OLS Diagnostics.}
+    \label{fig:app_group_7_4}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/breast_cancer_max_cooks_distance.png}
+        \caption{Breast Cancer: Max Cooks Distance}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_breast_cancer_max_cooks_distance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/breast_cancer_max_leverage.png}
+        \caption{Breast Cancer: Max Leverage}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_breast_cancer_max_leverage_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Exploratory Data Analysis and OLS Diagnostics.}
+    \label{fig:app_group_7_5}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/breast_cancer_ols_model_summary.png}
+        \caption{Breast Cancer: Ols Model Summary}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_breast_cancer_ols_model_summary_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/breast_cancer_vif_diagnostics.png}
+        \caption{Breast Cancer: Vif Diagnostics}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_breast_cancer_vif_diagnostics_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Exploratory Data Analysis and OLS Diagnostics.}
+    \label{fig:app_group_7_6}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/diabetes_readmission_max_cooks_distance.png}
+        \caption{Diabetes Readmission: Max Cooks Distance}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_diabetes_readmission_max_cooks_distance_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/diabetes_readmission_max_leverage.png}
+        \caption{Diabetes Readmission: Max Leverage}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_diabetes_readmission_max_leverage_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Exploratory Data Analysis and OLS Diagnostics.}
+    \label{fig:app_group_7_7}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/diabetes_readmission_ols_model_summary.png}
+        \caption{Diabetes Readmission: Ols Model Summary}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_diabetes_readmission_ols_model_summary_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/diabetes_readmission_vif_diagnostics.png}
+        \caption{Diabetes Readmission: Vif Diagnostics}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_diabetes_readmission_vif_diagnostics_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Exploratory Data Analysis and OLS Diagnostics.}
+    \label{fig:app_group_7_8}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/rank_dependent_columns_removed.png}
+        \caption{Rank Dependent Columns Removed}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_rank_dependent_columns_removed_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/rank_effective_rank.png}
+        \caption{Rank Effective Rank}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_rank_effective_rank_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Exploratory Data Analysis and OLS Diagnostics.}
+    \label{fig:app_group_7_9}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/residual_breusch_pagan_lm.png}
+        \caption{Residual Breusch Pagan Lm}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_residual_breusch_pagan_lm_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/residual_breusch_pagan_p.png}
+        \caption{Residual Breusch Pagan P}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_residual_breusch_pagan_p_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Exploratory Data Analysis and OLS Diagnostics.}
+    \label{fig:app_group_7_10}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/residual_jarque_bera_p.png}
+        \caption{Residual Jarque Bera P}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_residual_jarque_bera_p_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/residual_reset_p.png}
+        \caption{Residual Reset P}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_residual_reset_p_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Exploratory Data Analysis and OLS Diagnostics.}
+    \label{fig:app_group_7_11}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/residual_shapiro_p.png}
+        \caption{Residual Shapiro P}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_residual_shapiro_p_png}
+    \end{subfigure}
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{outputs/eda/plots/ols_diagnostics/residual_shapiro_stat.png}
+        \caption{Residual Shapiro Stat}
+        \label{fig:app_outputs_eda_plots_ols_diagnostics_residual_shapiro_stat_png}
+    \end{subfigure}
+    \caption{Supplementary experimental results: Exploratory Data Analysis and OLS Diagnostics.}
+    \label{fig:app_group_7_12}
+\end{figure}
+
+\clearpage

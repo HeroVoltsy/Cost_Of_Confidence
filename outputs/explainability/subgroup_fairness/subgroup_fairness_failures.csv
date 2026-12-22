@@ -1,0 +1,17 @@
+dataset,model,stage,error
+adult,logistic_regression,model_fit_or_metrics,A given column is not a column of the dataframe
+adult,xgboost,model_fit_or_metrics,A given column is not a column of the dataframe
+adult,lightgbm,model_fit_or_metrics,A given column is not a column of the dataframe
+adult,catboost,model_fit_or_metrics,A given column is not a column of the dataframe
+breast_cancer,logistic_regression,model_fit_or_metrics,A given column is not a column of the dataframe
+breast_cancer,xgboost,model_fit_or_metrics,A given column is not a column of the dataframe
+breast_cancer,lightgbm,model_fit_or_metrics,A given column is not a column of the dataframe
+breast_cancer,catboost,model_fit_or_metrics,A given column is not a column of the dataframe
+diabetes_readmission,logistic_regression,model_fit_or_metrics,A given column is not a column of the dataframe
+diabetes_readmission,xgboost,model_fit_or_metrics,A given column is not a column of the dataframe
+diabetes_readmission,lightgbm,model_fit_or_metrics,A given column is not a column of the dataframe
+diabetes_readmission,catboost,model_fit_or_metrics,A given column is not a column of the dataframe
+bank_marketing,logistic_regression,shap_explanation,unsupported operand type(s) for -: 'str' and 'str'
+bank_marketing,xgboost,shap_explanation,unsupported operand type(s) for -: 'str' and 'str'
+bank_marketing,lightgbm,shap_explanation,unsupported operand type(s) for -: 'str' and 'str'
+bank_marketing,catboost,shap_explanation,unsupported operand type(s) for -: 'str' and 'str'

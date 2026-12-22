@@ -1,0 +1,22 @@
+{
+    "experiment": "Model Benchmarking",
+    "random_state": 42,
+    "test_size": 0.2,
+    "threshold": 0.5,
+    "datasets": [
+        "adult",
+        "breast_cancer",
+        "diabetes_readmission",
+        "bank_marketing"
+    ],
+    "models": [
+        "logistic_regression",
+        "extra_trees",
+        "random_forest",
+        "xgboost",
+        "lightgbm",
+        "catboost"
+    ],
+    "total_runs": 24,
+    "output_directory": "/kaggle/working/wave_confidence/outputs/model_benchmarking"
+}

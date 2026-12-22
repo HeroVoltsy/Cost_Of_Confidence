@@ -1,0 +1,48 @@
+{
+    "dataset": "breast_cancer",
+    "source": "/kaggle/working/wave_confidence/data/raw/breast_cancer/wdbc.data",
+    "rows_after_duplicate_removal": 569,
+    "original_columns": 32,
+    "features_after_encoding": 30,
+    "exact_duplicates_removed": 0,
+    "excluded_features": [
+        "id"
+    ],
+    "target": "diagnosis",
+    "split_type": "stratified_random",
+    "training_rows": 455,
+    "testing_rows": 114,
+    "training_prevalence": 0.37362637362637363,
+    "testing_prevalence": 0.3684210526315789,
+    "teacher_target_metrics": {
+        "roc_auc": 0.9947089947089948,
+        "average_precision": 0.9919926303854876,
+        "brier_score": 0.03155047276318124,
+        "log_loss": 0.11416565103743928,
+        "accuracy": 0.9736842105263158
+    },
+    "student_target_metrics": {
+        "roc_auc": 0.9947089947089947,
+        "average_precision": 0.9920171756645921,
+        "brier_score": 0.030937250861130024,
+        "log_loss": 0.11115332459997634,
+        "accuracy": 0.9736842105263158
+    },
+    "surrogate_fidelity": {
+        "r2": 0.9916685511348033,
+        "mae": 0.019845119945474554,
+        "rmse": 0.038143682391605316
+    },
+    "top_10_features": [
+        "num__worst_concavity",
+        "num__se_concave_points",
+        "num__mean_fractal_dimension",
+        "num__se_perimeter",
+        "num__worst_concave_points",
+        "num__se_smoothness",
+        "num__mean_texture",
+        "num__mean_radius",
+        "num__worst_symmetry",
+        "num__mean_perimeter"
+    ]
+}

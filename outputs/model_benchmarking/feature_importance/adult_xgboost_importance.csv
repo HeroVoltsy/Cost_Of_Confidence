@@ -1,0 +1,15 @@
+feature,importance
+relationship,0.30164182
+marital_status,0.19636492
+education_num,0.14032188
+capital_gain,0.11823784
+capital_loss,0.05166394
+age,0.037629794
+sex,0.030539693
+hours_per_week,0.030172532
+occupation,0.02746736
+education,0.020118987
+workclass,0.016399408
+race,0.010544494
+native_country,0.010227619
+fnlwgt,0.008669698

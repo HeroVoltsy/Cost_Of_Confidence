@@ -1,0 +1,6 @@
+dataset,original_columns,effective_rank,dependent_columns_removed,retained_columns
+adult,62,61,1,61
+breast_cancer,31,31,0,31
+diabetes_readmission,181,181,0,181
+bank_marketing,42,42,0,42
+bank_marketing_additional,53,52,1,52

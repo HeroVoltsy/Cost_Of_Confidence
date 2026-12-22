@@ -1,0 +1,16 @@
+feature,importance
+balance,4781
+age,3762
+day,3694
+month,2734
+pdays,2461
+job,1580
+campaign,1478
+education,724
+marital,626
+previous,588
+contact,466
+poutcome,450
+housing,380
+loan,248
+default,28

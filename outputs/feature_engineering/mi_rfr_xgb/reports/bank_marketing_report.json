@@ -1,0 +1,48 @@
+{
+    "dataset": "bank_marketing",
+    "source": "/kaggle/working/wave_confidence/data/raw/bank_marketing/staging/bank-full.csv",
+    "rows_after_duplicate_removal": 45211,
+    "original_columns": 17,
+    "features_after_encoding": 50,
+    "exact_duplicates_removed": 0,
+    "excluded_features": [
+        "duration"
+    ],
+    "target": "y",
+    "split_type": "stratified_random",
+    "training_rows": 36168,
+    "testing_rows": 9043,
+    "training_prevalence": 0.11698186241981863,
+    "testing_prevalence": 0.11699657193409267,
+    "teacher_target_metrics": {
+        "roc_auc": 0.8015675658400142,
+        "average_precision": 0.454818516851065,
+        "brier_score": 0.08127357068068716,
+        "log_loss": 0.2847851500850859,
+        "accuracy": 0.8960521950680084
+    },
+    "student_target_metrics": {
+        "roc_auc": 0.8071100350018289,
+        "average_precision": 0.465448408130988,
+        "brier_score": 0.08030937691504905,
+        "log_loss": 0.28082088954116646,
+        "accuracy": 0.8958310295255999
+    },
+    "surrogate_fidelity": {
+        "r2": 0.9162945004552824,
+        "mae": 0.02942119886641661,
+        "rmse": 0.04183258002190047
+    },
+    "top_10_features": [
+        "cat__poutcome_success",
+        "num__pdays",
+        "cat__contact_unknown",
+        "num__day",
+        "num__age",
+        "cat__contact_cellular",
+        "num__balance",
+        "cat__housing_no",
+        "cat__month_oct",
+        "cat__month_mar"
+    ]
+}

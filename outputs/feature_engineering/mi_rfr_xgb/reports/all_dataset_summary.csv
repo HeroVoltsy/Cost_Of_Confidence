@@ -1,0 +1,5 @@
+dataset,rows,features,split,teacher_auc,student_auc,surrogate_r2,surrogate_rmse,top_feature
+adult,48790,108,stratified_random,0.9218300692498792,0.924591493541969,0.9785185868652801,0.04094567777532948,cat__marital_status_Married-civ-spouse
+breast_cancer,569,30,stratified_random,0.9947089947089948,0.9947089947089947,0.9916685511348033,0.038143682391605316,num__worst_concavity
+diabetes_readmission,101766,1703,patient_group_disjoint,0.7200485920879531,0.7162736452690482,0.9374054507618229,0.02739290559388356,num__number_inpatient
+bank_marketing,45211,50,stratified_random,0.8015675658400142,0.8071100350018289,0.9162945004552824,0.04183258002190047,cat__poutcome_success

@@ -1,0 +1,6 @@
+dataset,rows,columns,duplicate_rows,adult_train_rows,adult_test_rows,adult_train_test_exact_overlap,unique_patients,repeated_patient_rows,patients_with_multiple_encounters,exact_duplicate_rows
+adult,48842,17,29,32561.0,16281.0,23.0,,,,
+breast_cancer,569,34,0,,,,,,,
+diabetes_readmission,101766,52,0,,,,71518.0,47021.0,16773.0,
+bank_marketing,45211,18,0,,,,,,,
+bank_marketing_additional,41188,22,12,,,,,,,12.0

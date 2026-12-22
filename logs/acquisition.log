@@ -1,0 +1,97 @@
+============================================================
+WAVE DATA ACQUISITION
+============================================================
+Tue Dec 22 12:44:50 PM UTC 2026
+
+[1/6] CHECKING DEPENDENCIES
+Dependencies verified.
+
+[2/6] DOWNLOADING DATASETS
+------------------------------------------------------------
+DATASET: adult
+UCI ID: 2
+URL: https://archive.ics.uci.edu/static/public/2/adult.zip
+------------------------------------------------------------
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  8054    0  8054    0     0  13249      0 --:--:-- --:--:-- --:--:-- 13246100  605k    0  605k    0     0   444k      0 --:--:--  0:00:01 --:--:--  444k
+Extraction successful.
+Files:
+  adult.test (2003153 bytes)
+  Index (140 bytes)
+  dataset.zip (620237 bytes)
+  adult.data (3974305 bytes)
+  old.adult.names (4267 bytes)
+  adult.names (5229 bytes)
+
+------------------------------------------------------------
+DATASET: bank_marketing
+UCI ID: 222
+URL: https://archive.ics.uci.edu/static/public/222/bank+marketing.zip
+------------------------------------------------------------
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  219k    0  219k    0     0   190k      0 --:--:--  0:00:01 --:--:--  190k100  999k    0  999k    0     0   688k      0 --:--:--  0:00:01 --:--:--  688k
+Extraction successful.
+Files:
+  dataset.zip (1023843 bytes)
+  bank.zip (579043 bytes)
+  bank-additional.zip (444572 bytes)
+
+------------------------------------------------------------
+DATASET: breast_cancer
+UCI ID: 17
+URL: https://archive.ics.uci.edu/static/public/17/breast+cancer+wisconsin+diagnostic.zip
+------------------------------------------------------------
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 51284    0 51284    0     0  67983      0 --:--:-- --:--:-- --:--:-- 67925100 51284    0 51284    0     0  67977      0 --:--:-- --:--:-- --:--:-- 67925
+Extraction successful.
+Files:
+  dataset.zip (51284 bytes)
+  wdbc.names (4708 bytes)
+  wdbc.data (124103 bytes)
+
+------------------------------------------------------------
+DATASET: diabetes_readmission
+UCI ID: 296
+URL: https://archive.ics.uci.edu/static/public/296/diabetes+130-us+hospitals+for+years+1999-2008.zip
+------------------------------------------------------------
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  111k    0  111k    0     0   123k      0 --:--:-- --:--:-- --:--:--  123k100 3095k    0 3095k    0     0  1878k      0 --:--:--  0:00:01 --:--:-- 1878k
+Extraction successful.
+Files:
+  dataset.zip (3170254 bytes)
+  IDS_mapping.csv (2547 bytes)
+  diabetic_data.csv (19159383 bytes)
+
+Successful: 4
+Failed: 0
+
+[3/6] GENERATING SHA256 CHECKSUMS
+Checksum manifest: /kaggle/working/wave_confidence/metadata/SHA256SUMS.txt
+
+[4/6] GENERATING DATASET INVENTORY
+Inventory saved: /kaggle/working/wave_confidence/metadata/dataset_inventory.csv
+
+[5/6] STORAGE SUMMARY
+adult                     | 6.4M       | 6 files
+bank_marketing            | 2.0M       | 3 files
+breast_cancer             | 188K       | 3 files
+diabetes_readmission      | 22M        | 3 files
+
+[6/6] FINAL VALIDATION
+Successful downloads: 4
+Failed downloads: 0
+Total storage:
+30M	/kaggle/working/wave_confidence/data/raw
+
+============================================================
+ACQUISITION FINISHED
+============================================================
+Project: /kaggle/working/wave_confidence
+Raw data: /kaggle/working/wave_confidence/data/raw
+Metadata: /kaggle/working/wave_confidence/metadata
+Log: /kaggle/working/wave_confidence/logs/acquisition.log
+STATUS: SUCCESS

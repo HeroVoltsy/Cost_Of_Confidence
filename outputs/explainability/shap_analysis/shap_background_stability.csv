@@ -1,0 +1,17 @@
+dataset,model,background_rank_spearman,mean_absolute_importance_change,top_10_overlap,output_scale
+adult,logistic_regression,0.9560453893308988,0.0006815054763234589,0.8,probability
+adult,xgboost,0.9829500804798628,0.0004587616813756266,0.9,probability
+adult,lightgbm,0.9787879914962846,0.00046308224097104956,0.9,probability
+adult,catboost,0.9706563893736668,0.00041033395087188045,0.9,probability
+breast_cancer,logistic_regression,0.9924360400444937,0.0013533928376915877,0.9,probability
+breast_cancer,xgboost,0.9973303670745272,0.0005779649203990958,1.0,probability
+breast_cancer,lightgbm,0.9924360400444937,0.0005998756065225554,1.0,probability
+breast_cancer,catboost,0.9879866518353726,0.0005991685361710764,1.0,probability
+diabetes_readmission,logistic_regression,0.8676806254284987,3.319561081009908e-05,0.9,probability
+diabetes_readmission,xgboost,0.9244901602167979,1.2262829352876269e-05,0.9,probability
+diabetes_readmission,lightgbm,0.9039930332198792,1.840904906611766e-05,1.0,probability
+diabetes_readmission,catboost,0.9189790004399159,7.918429890942667e-06,0.9,probability
+bank_marketing,logistic_regression,0.9771428571428572,0.0005919488728931134,0.9,probability
+bank_marketing,xgboost,0.986938775510204,0.0004796998501435615,1.0,probability
+bank_marketing,lightgbm,0.9797358943577431,0.0004852207043461714,1.0,probability
+bank_marketing,catboost,0.9714765906362545,0.0005164664272058605,0.8,probability

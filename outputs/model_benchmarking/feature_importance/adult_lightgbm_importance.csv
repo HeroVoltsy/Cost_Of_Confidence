@@ -1,0 +1,15 @@
+feature,importance
+fnlwgt,4435
+age,3997
+hours_per_week,2453
+occupation,2241
+capital_gain,1793
+education_num,1590
+capital_loss,1590
+workclass,1247
+education,1183
+relationship,1034
+marital_status,852
+native_country,821
+race,459
+sex,305

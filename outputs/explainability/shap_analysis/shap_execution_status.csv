@@ -1,0 +1,17 @@
+dataset,model,shap_status,n_raw_features,n_transformed_features,n_explained,output_scale
+adult,logistic_regression,success,14,108,300,probability
+adult,xgboost,success,14,108,300,probability
+adult,lightgbm,success,14,108,300,probability
+adult,catboost,success,14,108,300,probability
+breast_cancer,logistic_regression,success,30,30,114,probability
+breast_cancer,xgboost,success,30,30,114,probability
+breast_cancer,lightgbm,success,30,30,114,probability
+breast_cancer,catboost,success,30,30,114,probability
+diabetes_readmission,logistic_regression,success,47,2407,300,probability
+diabetes_readmission,xgboost,success,47,2407,300,probability
+diabetes_readmission,lightgbm,success,47,2407,300,probability
+diabetes_readmission,catboost,success,47,2407,300,probability
+bank_marketing,logistic_regression,success,15,50,300,probability
+bank_marketing,xgboost,success,15,50,300,probability
+bank_marketing,lightgbm,success,15,50,300,probability
+bank_marketing,catboost,success,15,50,300,probability

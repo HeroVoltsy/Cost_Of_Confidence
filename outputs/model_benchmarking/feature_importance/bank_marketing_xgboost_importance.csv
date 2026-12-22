@@ -1,0 +1,16 @@
+feature,importance
+poutcome,0.24832593
+contact,0.17937589
+housing,0.14771141
+month,0.06845128
+pdays,0.061303504
+loan,0.05332331
+previous,0.045893576
+age,0.03376335
+marital,0.030617706
+day,0.027629726
+campaign,0.026745366
+balance,0.023422528
+education,0.020895895
+job,0.018299615
+default,0.014240936

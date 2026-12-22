@@ -1,0 +1,3393 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{placeins}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,tabularx,longtable,array,multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[round,authoryear]{natbib}
+\usepackage{url}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+\setstretch{1.5}
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.15}
+
+\title{\textbf{Cost of Confidence}\\
+\large Evaluating Uncertainty Estimation and Selective Prediction in Classical Machine Learning under Distribution Shift}
+\author{Jorge Creiann Jarme}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Predictive performance alone is insufficient to establish the reliability of a real-world classification system. A model may achieve strong predictive performance while producing poorly calibrated probabilities, unstable feature explanations, or inconsistent performance across population subgroups. These discrepancies highlight a fundamental limitation of conventional model evaluation: predictive effectiveness does not necessarily translate into trustworthy model behavior. Cost of Confidence is a multi-dataset empirical framework designed to examine these dimensions jointly, investigating the reliability of model predictions, confidence estimates, and post-hoc explanations.
+
+The project evaluates linear models and gradient-boosted tree models using four tabular binary-classification datasets: Adult Census Income, Wisconsin Diagnostic Breast Cancer, Diabetes 130-US Hospitals, and Bank Marketing. The experimental workflow combines data engineering, exploratory data analysis, model benchmarking, repeated out-of-fold validation, bootstrap uncertainty estimation, paired and omnibus statistical testing, selective prediction, stress testing, feature attribution, higher-order interaction analysis, explanation robustness assessment, and subgroup audits. Complementary explainability techniques are incorporated to examine whether feature contributions and interaction patterns remain consistent across models and evaluation conditions, providing an additional dimension for assessing the reliability of model behavior.
+
+The principal objective is to characterize the costs and limitations associated with model confidence and post-hoc explanations. In particular, the framework investigates the extent to which strong predictive performance, reliable uncertainty estimates, and stable explanations can coexist, and whether improvements in one dimension introduce limitations in another. This research establishes a reproducible experimental configuration with a stratified 80:20 holdout split, repeated five-fold cross-validation, four candidate classifiers, and multiple complementary evaluation procedures. 
+
+
+\end{abstract}
+
+\noindent\textbf{Keywords:} Machine learning, Predictive Confidence, Calibration,
+Selective Prediction, Explainable Artificial Intelligence, SHAP, 
+Explanation Robustness, Algorithmic Fairness, Statistical Comparisons
+
+\section{Introduction}
+
+Machine-learning systems are frequently assessed using predictive metrics such
+as accuracy, area under the receiver operating characteristic curve (ROC-AUC),
+and F1-score. These measures, however, do not fully describe the reliability of
+a model's probability estimates or the stability and usefulness of its
+explanations. In practical classification settings, confidence is consequential:
+a highly confident incorrect prediction may be more problematic than an
+uncertain prediction that is appropriately referred for further review.
+
+The distinction between discrimination and calibration is important. A
+classifier can rank positive observations above negative observations while
+still assigning probabilities that do not correspond to observed event
+frequencies. Calibration is therefore a separate property of predictive
+reliability \citep{guo2017}. Similarly, post-hoc explanations can provide
+information about model behaviour, but their usefulness depends on the
+stability of feature attributions under changes in background samples,
+perturbations, and model specifications. SHAP provides a unified framework
+for additive feature attribution \citep{lundberg2017}, while SHAP-IQ extends
+Shapley-based analysis to higher-order feature interactions
+\citep{fumagalli2023}.
+
+This research addresses these issues through a unified empirical
+evaluation framework. Rather than treating predictive performance, confidence,
+explainability, and subgroup behavior as isolated topics, the project
+investigates their relationships across multiple datasets and model families.
+The framework also includes statistical procedures intended to distinguish
+observed performance differences from differences that are plausibly
+attributable to sampling variability.
+
+This Research is guided by the following overarching question:
+
+\begin{quote}
+To what extent do predictive performance, confidence reliability, explanation
+stability, and subgroup behavior vary across classification models and
+tabular datasets, and what empirical costs arise when confidence or
+explanations are treated as reliable without additional validation?
+\end{quote}
+
+\subsection{Research objectives}
+
+The specific objectives are:
+\begin{enumerate}[label=\arabic*.]
+  \item Establish a reproducible data-engineering and preprocessing workflow
+  for four heterogeneous tabular classification datasets.
+  \item Compare a linear baseline and gradient-boosted tree classifiers using
+  discrimination, threshold-dependent, and probability-quality metrics.
+  \item Quantify uncertainty in model performance using repeated
+  out-of-fold predictions and bootstrap confidence intervals.
+  \item Test pairwise and multi-model performance differences using
+  appropriate statistical procedures and multiplicity correction.
+  \item Examine the relationship between predictive confidence and observed
+  classification error, including selective prediction and confidence-based
+  coverage risk trade offs.
+  \item Assess model sensitivity under controlled feature perturbations,
+  feature destruction, and randomized-label negative controls.
+  \item Evaluate global and local feature attributions, higher-order
+  interactions, explanation stability, and explanation robustness.
+  \item Audit performance and explanation differences across eligible
+  subgroups and investigate their relationship with model-level performance.
+\end{enumerate}
+
+\subsection{Research questions}
+
+\begin{enumerate}[label=\textbf{RQ\arabic*.}]
+  \item How do linear models and Gradient Boosted models compare
+  across datasets when predictive discrimination and probability quality are
+  considered jointly?
+  \item Are differences between candidate models consistent across repeated
+  cross-validation folds and supported by corrected statistical tests?
+  \item Does higher predictive confidence correspond to lower observed error,
+  and how does selective coverage affect predictive risk?
+  \item How sensitive are model predictions and feature explanations to
+  missingness, numerical noise, categorical corruption, and combined
+  perturbations?
+  \item Are global feature attributions and higher-order interactions stable
+  across background samples, observations, and model families?
+  \item Do predictive performance and explanation behavior vary across
+  demographic, operational, or confidence-defined subgroups?
+  \item Is there an observable trade-off between predictive performance,
+  explanation quality, explanation stability, and subgroup disparities?
+\end{enumerate}
+
+\section{Related Literature}
+
+\subsection{Predictive modelling and gradient boosting}
+
+Logistic regression provides a comparatively interpretable linear baseline
+for binary classification. Tree-based gradient boosting provides a flexible
+alternative capable of representing nonlinear relationships and feature
+interactions. XGBoost introduced a scalable tree-boosting system with
+regularization and computational optimizations \citep{chen2016}. LightGBM
+uses gradient-based one-side sampling and exclusive feature bundling to
+improve the efficiency of gradient-boosted decision trees
+\citep{ke2017}. CatBoost introduces ordered boosting and specialized
+categorical-feature handling to reduce prediction shift associated with
+target leakage in boosting procedures \citep{prokhorenkova2018}.
+
+These model families are included to compare a conventional linear
+classifier against three widely used boosting implementations. The project
+does not assume that one model family is universally superior; performance
+is assessed separately for each dataset.
+
+\subsection{Predictive confidence and calibration}
+
+A predicted probability is useful only to the extent that it provides
+meaningful information about the likelihood of the target event. Calibration
+concerns the agreement between predicted probabilities and observed
+frequencies. A model that predicts probabilities near 0.8 for a group of
+observations should, under ideal calibration, be correct approximately
+80\% of the time within that group. Calibration should not be conflated
+with discrimination or classification accuracy \citep{guo2017}.
+
+The research therefore includes the Brier score and logarithmic loss alongside
+ROC-AUC and average precision. It also examines confidence-conditioned
+error and selective prediction, where the system abstains from predicting
+on observations that do not meet a confidence criterion. Selective
+classification formalizes the relationship between prediction risk and
+coverage \citep{geifman2017}.
+
+\subsection{Feature attribution and explanation methods}
+
+SHAP assigns feature contributions to individual predictions using a
+unified additive attribution framework based on Shapley values
+\citep{lundberg2017}. Global importance can be summarized by the mean
+absolute attribution across observations. However, an attribution ranking
+is not, by itself, evidence of causal influence. It describes how a fitted
+model allocates predictive contribution under the selected explanation
+setup.
+
+Feature interactions provide additional information when the model's
+prediction depends on combinations of features. SHAP provides a
+sampling-based approach for approximating Feature interaction indices of
+arbitrary order \citep{fumagalli2023}. The research uses this framework to examine
+pairwise and higher-order interactions among a restricted set of
+high-ranking features.
+
+\subsection{Statistical comparison of classifiers}
+
+Repeated evaluation can produce correlated performance estimates because
+training and test partitions overlap. Treating all cross-validation folds
+as independent observations can underestimate uncertainty. Nadeau and
+Bengio (2003) discuss corrected inference procedures for generalization
+error estimates that account for variability induced by training-set
+selection \citep{nadeau2003}. For comparisons across multiple classifiers,
+the Friedman test and appropriate post-hoc procedures provide a
+nonparametric framework. Dem\v{s}ar (2006) recommends the Friedman test
+with post-hoc comparisons for multiple classifiers evaluated across
+multiple datasets, alongside paired procedures for two-model comparisons
+\citep{demsar2006}.
+
+\subsection{Subgroup performance and fairness}
+
+Aggregate performance can conceal differences in error rates or predictive
+quality across groups. Fairness analysis therefore requires explicit
+definition of the subgroup attribute and the outcome or error measure being
+compared. Equality of opportunity is one established criterion for
+examining differences in true-positive rates across protected groups
+\citep{hardt2016}. The sample subgroup audit is broader and primarily
+descriptive: it evaluates subgroup-level predictive metrics and explanation
+patterns where the data contain eligible attributes. It should not be
+interpreted as a complete legal, ethical, or causal fairness assessment.
+
+\section{Scope and Delimitations}
+
+\subsection{Scope of the Study}
+
+This study focuses on the empirical evaluation of predictive reliability, confidence behavior, statistical uncertainty, explainability, and subgroup consistency in classical machine learning systems. It examines how these dimensions interact and whether strong predictive performance is accompanied by sufficiently reliable confidence estimates and interpretable model behavior.
+
+The experimental investigation covers four publicly available tabular binary-classification datasets: Adult Census Income, Wisconsin Diagnostic Breast Cancer, Diabetes 130-US Hospitals, and Bank Marketing. These datasets provide different classification contexts, feature characteristics, sample sizes, and class distributions, allowing the evaluation of model behavior across multiple data environments.
+
+The study evaluates selected classical machine learning classifiers, including Logistic Regression and gradient-boosted tree models such as XGBoost, LightGBM, and CatBoost. Model performance is assessed through a stratified 80:20 holdout configuration and repeated five-fold cross-validation. The evaluation incorporates predictive performance metrics, bootstrap-based uncertainty estimation, paired and omnibus statistical comparisons, multiple-comparison correction, effect-size analysis, and multi-objective performance comparisons.
+
+Beyond conventional predictive evaluation, the study investigates confidence and uncertainty behavior, selective prediction, and model robustness under controlled evaluation conditions. Explainability is incorporated through feature attribution, permutation importance, and higher-order interaction analysis. Explanation robustness is examined to assess the consistency of feature contributions and interaction patterns across relevant experimental conditions. Subgroup audits are additionally conducted to investigate differences in predictive behavior across identifiable population groups within the available datasets.
+
+The overall scope is therefore not limited to identifying the classifier with the highest predictive performance. Instead, the study seeks to characterize the trade-offs and limitations associated with prediction quality, confidence, statistical reliability, explanation stability, and subgroup-level behavior.
+
+\subsection{Delimitations of the Study}
+
+The investigation is deliberately restricted to classical machine learning models and structured tabular binary-classification problems. Deep learning architectures, large language models, image classification, natural language processing, and other unstructured-data applications are outside the primary scope of the study.
+
+The empirical evaluation is limited to the four selected datasets and does not claim that its findings generalize to all machine learning applications, domains, or deployment environments. Differences in dataset composition, class prevalence, feature characteristics, and available subgroup attributes may influence the observed results.
+
+The study uses controlled experimental partitions and evaluation procedures rather than conducting a longitudinal assessment of deployed production systems. Consequently, its robustness and stress-testing experiments cannot represent every form of real-world distribution shift, operational failure, or environmental change. Results obtained under controlled perturbations should not automatically be interpreted as evidence of performance under every naturally occurring distribution shift.
+
+Explainability assessments are restricted to the selected post-hoc attribution and interaction-analysis techniques. These methods provide approximations of model behavior and do not establish causal relationships between input features and predicted outcomes. Explanation stability is likewise not treated as proof of explanation correctness or semantic validity.
+
+Subgroup evaluations are limited to demographic or other identifiable attributes available within the selected datasets. They do not constitute an exhaustive assessment of algorithmic fairness, intersectional disparities, or the broader societal consequences of automated decision-making.
+
+Statistical conclusions are restricted to the evaluated datasets, experimental configurations, models, and metrics. Statistical significance does not independently establish practical importance, and repeated experimental evaluations do not eliminate all sources of sampling or uncertainty.
+
+
+\subsection{Hardware and Software Environment}
+
+\subsubsection{Hardware Environment}
+
+The experiments were conducted using a combination of local and cloud-based computational environments. Local development and preliminary experimentation were performed on a Lenovo IdeaPad laptop running Ubuntu through the Windows Subsystem for Linux (WSL). Additional computational workloads were executed using Google Colaboratory (Google Colab), which provided a cloud-hosted Jupyter Notebook environment with approximately 12.7 GB of available system memory.
+
+The computational resources were used for data preprocessing, model training, cross-validation, bootstrap resampling, statistical testing, feature attribution, and robustness experiments. Since the available hardware resources may vary across cloud sessions, the computational environment was not assumed to be hardware-identical across all experimental runs.
+
+\subsubsection{Software Environment and Libraries}
+
+The experimental workflow was implemented primarily in Python 3.12. The development and execution environments included Jupyter Notebook and Google Colaboratory, while Ubuntu through WSL supported local development and command-line operations.
+
+The following software libraries and frameworks were utilized:
+
+\begin{itemize}
+    \item \textbf{NumPy:} Used for numerical computation, array manipulation, and mathematical operations.
+
+    \item \textbf{pandas:} Used for dataset loading, tabular data manipulation, preprocessing, and results aggregation.
+
+    \item \textbf{scikit-learn:} Used for machine-learning pipelines, preprocessing, model evaluation, cross-validation, feature selection, and performance metrics.
+
+    \item \textbf{XGBoost:} Used for gradient-boosted decision tree classification.
+
+    \item \textbf{LightGBM:} Used for gradient boosting with an efficient tree-based learning framework.
+
+    \item \textbf{CatBoost:} Used for gradient boosting, particularly in experiments involving categorical predictors.
+
+    \item \textbf{SciPy:} Used for statistical computations, hypothesis testing, and non-parametric comparisons.
+
+    \item \textbf{statsmodels:} Used for statistical modelling, regression-based analyses, and inferential procedures.
+
+    \item \textbf{SHAP:} Used to compute Shapley-based feature attributions for global and local model explanations.
+
+    \item \textbf{Matplotlib:} Used to generate visualizations, diagnostic plots, performance comparisons, and experimental figures.
+
+    \item \textbf{MLflow:} Used for experiment tracking and organization of machine-learning runs and associated metrics.
+
+\end{itemize}
+
+The software stack supported the complete experimental workflow, including data engineering, exploratory data analysis, model development, predictive evaluation, statistical analysis, uncertainty assessment, explainability, and robustness testing.
+
+
+
+\section{Research Methodology}
+
+\subsection{Research Design and Experimental Framework}
+
+This study adopts a quantitative, comparative, and multi-dataset experimental research design to evaluate predictive performance, confidence reliability, statistical uncertainty, explainability, and subgroup consistency in classical machine learning systems. The methodology examines the extent to which predictive performance is accompanied by reliable probability estimates, stable feature explanations, and consistent behavior across different population subgroups.
+
+The experimental framework follows a sequential workflow consisting of data engineering, exploratory data analysis, preprocessing, feature assessment, model development, predictive evaluation, uncertainty estimation, statistical comparison, selective prediction, robustness testing, explainability analysis, subgroup auditing, and multi-objective result interpretation.
+
+\textbf{Rationale: } The selection of multiple model families is motivated by the \textbf{No Free Lunch Theorem}, which establish that no optimization algorithm is universally superior across all possible problem distributions (Wolpert \& Macready, 1997). In supervised learning, this provides a theoretical motivation for evaluating models across different datasets rather than assuming that a particular algorithm will consistently dominate. The theorem does not imply that all algorithms perform equally on the selected datasets; rather, it reinforces the importance of empirical comparison under explicitly defined experimental conditions.
+
+The methodology is organized around five complementary evaluation dimensions:
+
+\begin{enumerate}
+    \item \textbf{Predictive reliability:} the ability of a model to produce accurate and discriminative predictions.
+    \item \textbf{Confidence reliability:} the degree to which predicted probabilities correspond to observed predictive correctness and class frequencies.
+    \item \textbf{Statistical reliability:} the uncertainty and variability associated with estimated model performance and comparative results.
+    \item \textbf{Explanation reliability:} the stability and consistency of feature attributions and interaction explanations.
+    \item \textbf{Subgroup reliability:} the extent to which predictive behavior remains consistent across identifiable population groups.
+\end{enumerate}
+
+These dimensions are evaluated independently and jointly to identify potential trade-offs that would remain obscured by conventional single-metric model selection.
+
+\subsection{Data Engineering and Dataset Preparation}
+
+\subsubsection{Dataset Selection and Acquisition}
+
+The study utilizes four publicly available tabular binary-classification datasets:
+
+\begin{enumerate}
+    \item \textbf{Adult Census Income:} a demographic and socioeconomic classification dataset used to predict whether an individual's income exceeds a specified threshold.
+    \item \textbf{Wisconsin Diagnostic Breast Cancer:} a diagnostic classification dataset containing numerical measurements derived from digitized images of breast mass samples.
+    \item \textbf{Diabetes 130-US Hospitals:} a healthcare dataset containing hospital encounter and patient-related attributes used to examine diabetes-related readmission classification.
+    \item \textbf{Bank Marketing:} a financial marketing dataset used to predict whether a client subscribes to a term deposit.
+\end{enumerate}
+
+The selection of these datasets provides variation in sample size, feature composition, class prevalence, and application domain. This heterogeneity allows the evaluation framework to be examined under multiple tabular classification conditions instead of relying on a single benchmark.
+
+The inclusion of multiple datasets is also consistent with the broader methodological principle that empirical conclusions about learning algorithms should be evaluated across distinct problem environments. A model's performance on one dataset is insufficient to establish general superiority across unrelated classification tasks.
+
+\textbf{Rationale: } The selection of heterogeneous datasets is motivated by the invariance principle underlying Invariant Risk Minimization (IRM), which emphasizes the identification of predictive relationships that remain stable across different environments (Arjovsky et al., 2019). Closely related to domain generalization, this principle highlights the importance of evaluating whether a model's learned predictive behavior remains effective beyond the specific distribution from which its training data were obtained.
+
+
+\subsubsection{Data Integrity and Structural Validation}
+
+Before model development, each dataset undergoes structural validation to identify inconsistencies that could compromise subsequent experiments. The data engineering stage examines:
+
+\begin{itemize}
+    \item Dataset dimensions and feature types;
+    \item Missing observations and missing-value proportions;
+    \item Duplicate records and duplicated observations;
+    \item Target-variable distribution and class prevalence;
+    \item Invalid, inconsistent, or unexpected categorical values;
+    \item Constant and near-constant features;
+    \item Numerical ranges and potential outliers; and
+    \item Feature-target consistency and identifier-related leakage risks.
+\end{itemize}
+
+Missingness is evaluated at both the feature and observation levels. Duplicate observations are identified to prevent unintended repetition from distorting model evaluation. Target distributions are examined to determine whether class imbalance may influence the interpretation of accuracy and other threshold-dependent metrics.
+
+The validation process also distinguishes between legitimate identifiers, predictive variables, and variables that may reveal information unavailable at the intended prediction time. This distinction is particularly important for datasets containing operational, administrative, or post-outcome attributes.
+
+The purpose of this stage is to establish a documented and auditable representation of each dataset before statistical analysis and model fitting.
+
+\subsubsection{Feature Type Harmonization and Target Encoding}
+
+The datasets contain different combinations of numerical and categorical variables. Feature types are therefore identified and handled according to their statistical and computational requirements.
+
+Categorical variables are represented using appropriate numerical encoding procedures, while numerical variables are retained in their corresponding quantitative representation. Binary target variables are standardized into a consistent positive-class and negative-class convention to facilitate comparable metric computation.
+
+The positive class is explicitly documented for each dataset because precision, recall, F1-score, average precision, and class-specific error analysis depend on the selected positive-label definition.
+
+All transformations are recorded as part of the preprocessing configuration to support reproducibility and prevent inconsistent treatment between training and evaluation data.
+
+\subsection{Exploratory Data Analysis}
+
+Exploratory data analysis (EDA) is conducted to characterize the statistical properties and structural relationships within each dataset before model development.
+
+The analysis includes:
+
+\begin{itemize}
+    \item Descriptive statistics for numerical variables
+    \item Frequency distributions for categorical variables
+    \item Target-class prevalence and imbalance assessment
+    \item Numerical feature distributions and outlier inspection
+    \item Correlation and association analysis
+    \item Redundancy and multicollinearity assessment
+    \item Feature-target association analysis
+    \item Dataset-specific examination of potential data-quality issues.
+    \item Ordinary least Squares Diagnostics
+\end{itemize}
+
+Descriptive statistics are used to identify differences in scale, dispersion, skewness, and central tendency. Correlation analysis is used to identify potentially redundant numerical predictors, while categorical association analysis is used to examine relationships among discrete variables.
+
+EDA is treated as a diagnostic stage rather than an independent basis for establishing predictive or causal relationships. Observed correlations and feature associations are not interpreted as evidence of causation.
+
+This stage also informs the subsequent preprocessing and feature-assessment procedures. However, decisions that depend on target information or model performance are restricted to training data to avoid information leakage.
+
+\textbf{Rationale:} Exploratory data analysis is grounded in the principle that the statistical characteristics and structural properties of a dataset must be understood before applying predictive modelling techniques. As discussed by Tukey (1977), exploratory analysis provides a systematic approach to identifying patterns, anomalies, distributions, and relationships that may influence subsequent statistical analysis. Similarly, the framework of statistical learning emphasizes the importance of understanding predictor characteristics, response distributions, and relationships among variables when developing and evaluating predictive models (James et al., 2021).
+
+
+\subsection{Data Preprocessing and Feature Engineering}
+
+\subsubsection{Training-Only Preprocessing}
+
+Data preprocessing is performed using training-derived transformations. Numerical imputation, categorical encoding, scaling, and other learned transformations are fitted using the training partition and subsequently applied to the corresponding validation or test observations.
+
+Where applicable, preprocessing operations are encapsulated within machine learning pipelines to ensure that transformations are consistently fitted within each training fold.
+
+This design prevents information from validation and test observations from influencing the learned preprocessing parameters. The requirement is particularly important when feature selection, imputation, scaling, or resampling procedures are involved.
+
+\subsubsection{Missing-Value Treatment}
+
+Missing observations are handled using preprocessing procedures appropriate to the corresponding feature type and dataset structure.
+
+Numerical and categorical variables are treated separately when their missingness characteristics differ. The selected imputation strategy is documented and fitted using training observations only.
+
+Missingness indicators may be retained where appropriate to investigate whether the absence of a value itself contains predictive information. Such indicators are interpreted as predictive features rather than evidence of an underlying causal mechanism.
+
+\subsubsection{Feature Scaling and Transformation}
+
+Numerical scaling is considered where required by the learning algorithm. Linear models may be sensitive to differences in feature magnitude, whereas tree-based boosting algorithms generally do not require conventional feature standardization for their split-selection procedures.
+
+Accordingly, preprocessing is designed to accommodate the requirements of the individual model families rather than imposing an identical transformation on every classifier.
+
+This distinction helps prevent unnecessary transformations while maintaining a consistent evaluation framework.
+
+\subsection{Feature Assessment and Dimensionality Considerations}
+
+\subsubsection{The Curse of Dimensionality}
+
+The curse of dimensionality describes the difficulties associated with statistical estimation and learning as the dimensionality of the feature space increases. In high-dimensional settings, observations become increasingly sparse relative to the volume of the feature space, which can complicate distance estimation, density estimation, and the identification of meaningful relationships (Bellman, 1961).
+
+Although the datasets examined in this study are structured tabular datasets rather than extremely high-dimensional applications, feature dimensionality, redundancy, and irrelevant predictors remain relevant considerations.
+
+An excessive number of weakly informative or redundant features may increase computational requirements, complicate interpretation, and introduce instability into feature attribution and interaction analysis.
+
+Feature assessment is therefore conducted to examine whether the available predictors provide complementary information and whether a reduced feature representation can retain useful predictive information.
+
+\subsubsection{Feature Selection and Reduction Rationale}
+
+Feature selection is motivated by three principal objectives: reducing unnecessary complexity, improving computational efficiency, and facilitating the interpretation of predictive models (Guyon \& Elisseeff, 2003).
+
+The study considers feature relevance, redundancy, and model-based importance when assessing the suitability of feature subsets.
+
+Where feature selection or elimination is performed, the selection procedure is restricted to training data and repeated within the relevant cross-validation training folds. Validation and test observations are not used to determine the selected feature subset.
+
+Feature reduction is not assumed to improve predictive performance automatically. A reduced feature set is evaluated against its unreduced counterpart to determine whether dimensionality reduction produces measurable benefits or introduces a predictive cost.
+
+The comparison is expressed as:
+
+\[
+\Delta M =
+M_{\mathrm{reduced}} -
+M_{\mathrm{full}},
+\]
+
+where \(M\) represents a selected evaluation metric. A negative value indicates a reduction in the corresponding metric, while a positive value indicates an improvement, subject to the metric's optimization direction.
+
+Feature reduction is therefore treated as an empirical model-design decision rather than a mandatory preprocessing operation.
+
+\subsubsection{Feature Importance and Redundancy}
+
+Feature relevance is examined through statistical association measures and model-based importance procedures where applicable.
+
+The study distinguishes between predictive relevance and explanatory relevance. A feature may contribute to model performance without having a stable attribution across different models or evaluation samples.
+
+Feature importance is consequently interpreted as model-dependent evidence of predictive contribution rather than a direct measure of causal influence.
+
+\subsection{Experimental Partitioning and Validation Strategy}
+
+\subsubsection{Stratified Cross Validation Evaluation}
+
+The primary holdout evaluation uses a stratified 80:20 training-test split. Stratification preserves approximately the original class proportions across the two partitions.
+
+For each dataset, the training partition is used for model development and parameter estimation, while the test partition is reserved for final evaluation.
+
+The principal partition is configured using a fixed random seed to support reproducibility.
+
+The resulting holdout partitions are summarized as follows:
+
+\begin{table}[H]
+\centering
+\caption{Primary Stratified Holdout Partitions}
+\label{tab:holdout_partitions}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Dataset} & \textbf{Training} & \textbf{Testing} & \textbf{Prevalence} \\
+\midrule
+Adult Census Income & 39,073 & 9,769 & 0.2393 \\
+Wisconsin Breast Cancer & 455 & 114 & 0.3684 \\
+Diabetes Readmission & 81,278 & 20,488 & 0.1155 \\
+Bank Marketing & 36,168 & 9,043 & 0.1170 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The holdout evaluation provides a common test partition for comparing the fitted candidate models under the same dataset-specific conditions.
+
+\subsubsection{Repeated Stratified Cross-Validation}
+
+In addition to holdout evaluation, the study employs repeated stratified five-fold cross-validation, configured for three repetitions.
+
+Each repetition partitions the available training data into five stratified folds. Four folds are used for fitting and the remaining fold is used for validation. This process is repeated until each fold has served as the validation partition.
+
+The procedure produces multiple out-of-fold predictions and allows the evaluation to examine variability associated with different training-validation partitions.
+
+Cross-validation is widely used for estimating generalization performance and supporting model selection, particularly when data are limited (Kohavi, 1995).
+
+The repeated procedure is intended to reduce dependence on a single partition and provide a more informative assessment of model variability. However, the resulting fold-level scores are not treated as independent observations because their training sets overlap.
+
+Accordingly, statistical comparisons involving repeated cross-validation must account for the dependence among estimates rather than treating all fold scores as independent replicates (Nadeau \& Bengio, 2003).
+
+\subsection{Model Development and Benchmarking}
+
+\subsubsection{Candidate Classifiers}
+
+The study evaluates four principal candidate classifiers:
+
+\begin{enumerate}
+    \item \textbf{Logistic Regression:} serves as a linear probabilistic baseline and provides a comparatively simple reference for evaluating nonlinear classifiers.
+    \item \textbf{Extreme Gradient Boosting (XGBoost):} employs gradient-boosted decision trees with regularization and efficient optimization.
+    \item \textbf{Light Gradient Boosting Machine (LightGBM):} uses a gradient-boosting framework designed for computational efficiency and scalable tree learning.
+    \item \textbf{Categorical Boosting (CatBoost):} provides a gradient-boosting approach with procedures designed to handle categorical features and reduce prediction shift.
+\end{enumerate}
+
+The inclusion of a linear baseline and multiple gradient-boosted tree implementations permits the evaluation of different inductive biases and learning strategies.
+
+The selection is motivated by the No Free Lunch perspective: model suitability depends on the characteristics of the problem, the available observations, the feature representation, and the evaluation objective (Wolpert \& Macready, 1997).
+
+The study therefore avoids assuming that a single model family is universally optimal.
+
+\subsubsection{Model Training and Hyperparameter Configuration}
+
+Each classifier is trained using the designated training data and its corresponding preprocessing pipeline.
+
+Model configurations, random seeds, and hyperparameters are documented to support reproducibility. Where hyperparameter selection is performed, it is restricted to the training data and must not use the final holdout test results as an optimization signal.
+
+The same evaluation partitions are maintained across candidate models to support paired comparisons.
+
+Model selection is not based exclusively on accuracy or a single threshold-dependent metric. Instead, discrimination, classification quality, probability quality, and uncertainty-related measures are examined together.
+
+\subsection{Predictive Performance Evaluation}
+
+Model performance is assessed using complementary metrics that capture different aspects of binary classification.
+
+\subsubsection{Threshold-Dependent Metrics}
+
+The following metrics are evaluated:
+
+\paragraph{Accuracy}
+
+Accuracy measures the proportion of correctly classified observations:
+
+\[
+\mathrm{Accuracy}
+=
+\frac{TP+TN}{TP+TN+FP+FN}.
+\]
+
+\paragraph{Precision}
+
+Precision measures the proportion of predicted positive observations that are correctly classified:
+
+\[
+\mathrm{Precision}
+=
+\frac{TP}{TP+FP}.
+\]
+
+\paragraph{Recall}
+
+Recall measures the proportion of actual positive observations correctly identified:
+
+\[
+\mathrm{Recall}
+=
+\frac{TP}{TP+FN}.
+\]
+
+\paragraph{F1-score}
+
+The F1-score is the harmonic mean of precision and recall:
+
+\[
+F_1 =
+2\left(
+\frac{\mathrm{Precision}\cdot\mathrm{Recall}}
+{\mathrm{Precision}+\mathrm{Recall}}
+\right).
+\]
+
+These metrics are interpreted together because accuracy may conceal poor minority-class performance, particularly when the target distribution is imbalanced.
+
+\subsubsection{Threshold-Independent Metrics}
+
+The study additionally evaluates:
+
+\begin{itemize}
+    \item \textbf{ROC-AUC:} measures the model's ability to rank positive observations above negative observations across classification thresholds.
+    \item \textbf{Average Precision:} summarizes the precision-recall relationship and is particularly relevant when positive-class prevalence is low.
+\end{itemize}
+
+These measures provide complementary information about ranking and discrimination without relying on a single classification threshold.
+
+\subsubsection{Probability-Quality Metrics}
+
+Because predictive confidence is a central component of this research, probability outputs are evaluated separately from classification labels.
+
+The Brier score is defined as:
+
+\[
+\mathrm{Brier}
+=
+\frac{1}{N}
+\sum_{i=1}^{N}
+(p_i-y_i)^2,
+\]
+
+where \(p_i\) is the predicted probability and \(y_i\) is the observed binary outcome.
+
+Log loss is calculated as:
+
+\[
+\mathrm{LogLoss}
+=
+-\frac{1}{N}
+\sum_{i=1}^{N}
+\left[
+y_i\log(p_i)
++
+(1-y_i)\log(1-p_i)
+\right].
+\]
+
+Both metrics penalize discrepancies between predicted probabilities and observed outcomes. Log loss additionally penalizes highly confident incorrect predictions.
+
+The distinction between discrimination and probability calibration is important because a classifier may rank observations effectively without producing probabilities that accurately represent observed event frequencies (Niculescu-Mizil \& Caruana, 2005).
+
+Where calibration procedures are implemented, Platt scaling and isotonic regression may be evaluated using training-derived calibration data or appropriately nested validation procedures. Calibration transformations must not be fitted using the final test labels.
+
+\subsection{Statistical Uncertainty and Comparative Inference}
+
+\subsubsection{Bootstrap Uncertainty Estimation}
+
+Bootstrap resampling is employed to estimate the sampling variability of selected performance metrics and model comparisons.
+
+The study uses 2,000 bootstrap replicates for the relevant analyses. Each replicate is generated through resampling observations with replacement and recalculating the corresponding evaluation statistic.
+
+For a metric \(M\), the bootstrap procedure produces an empirical distribution:
+
+\[
+\widehat{F}_{B}(M)
+=
+\left\{
+M^{(1)},M^{(2)},\ldots,M^{(B)}
+\right\},
+\]
+
+where \(B=2000\).
+
+The 95\% percentile confidence interval is estimated using the empirical 2.5th and 97.5th percentiles:
+
+\[
+CI_{95\%}
+=
+\left[
+Q_{0.025}(M^{*}),
+Q_{0.975}(M^{*})
+\right].
+\]
+
+Bootstrap methods provide a general framework for estimating the sampling variability of statistical estimators (Efron \& Tibshirani, 1985).
+
+For paired model comparisons, the same resampled observations should be used for both models. This preserves the paired structure and allows the uncertainty of the metric difference to be estimated directly.
+
+Where observations have a clustered or grouped structure, the resampling unit must reflect that structure rather than treating correlated observations as independent.
+
+\subsubsection{McNemar's Test}
+
+McNemar's test is used for paired comparisons of classification errors between two classifiers evaluated on the same observations.
+
+The test examines the disagreement counts between the two models:
+
+\[
+\begin{array}{c|cc}
+ & \text{Model B Correct} & \text{Model B Incorrect} \\
+\hline
+\text{Model A Correct} & n_{11} & n_{10} \\
+\text{Model A Incorrect} & n_{01} & n_{00}
+\end{array}
+\]
+
+The test statistic is based on the discordant observations:
+
+\[
+\chi^2 =
+\frac{(|n_{01}-n_{10}|-1)^2}
+{n_{01}+n_{10}},
+\]
+
+when the continuity-corrected formulation is used.
+
+The test determines whether the two classifiers exhibit significantly different marginal error behavior on the paired observations. It does not independently establish which model is preferable across all evaluation dimensions.
+
+\subsubsection{Friedman Omnibus Test}
+
+The Friedman test is used to investigate whether multiple classifiers exhibit statistically distinguishable performance rankings across repeated evaluation units.
+
+The test is appropriate for non-parametric comparisons involving multiple classifiers and multiple datasets or appropriately defined repeated evaluation units (Dem\v{s}ar, 2006).
+
+The null hypothesis is:
+
+\[
+H_0:
+\text{The compared classifiers have equivalent average ranks.}
+\]
+
+A statistically significant result indicates that at least one classifier differs in its ranking behavior.
+
+\subsubsection{Nemenyi Post-Hoc Analysis}
+
+When the Friedman omnibus test indicates statistically significant differences, the Nemenyi post-hoc procedure is used to examine pairwise differences among classifier rankings.
+
+The analysis evaluates whether observed average-rank differences exceed the corresponding critical difference.
+
+Post-hoc comparisons are interpreted only after considering the omnibus result and the structure of the evaluation units.
+
+\subsubsection{Wilcoxon Signed-Rank Test and Holm Correction}
+
+For paired comparisons, the Wilcoxon signed-rank test is used to examine differences between model performance measurements without assuming normally distributed paired differences.
+
+When multiple pairwise hypotheses are evaluated, Holm's step-down procedure is applied to control the family-wise error rate.
+
+The adjusted significance values are interpreted alongside effect sizes and confidence intervals rather than being treated as sufficient evidence of practical superiority.
+
+\subsubsection{Corrected Repeated Cross-Validation Inference}
+
+Repeated cross-validation introduces dependence because training partitions overlap across folds and repetitions.
+
+To address this issue, the study incorporates corrected repeated-cross-validation inference where applicable. The correction follows the principle that uncertainty estimates must account for both test-set variation and the variability introduced by different training partitions (Nadeau \& Bengio, 2003).
+
+This is important because treating every fold result as an independent observation can underestimate uncertainty and produce overly optimistic significance tests.
+
+\subsubsection{Effect-Size Analysis}
+
+Effect sizes are reported to complement statistical significance.
+
+The purpose is to distinguish statistically detectable differences from differences that may be practically meaningful.
+
+Effect-size measures are selected according to the comparison being performed and are interpreted alongside confidence intervals and adjusted significance values.
+
+\textbf{Rationale:} The application of multiple statistical procedures is motivated by the principle of statistical triangulation, wherein complementary analytical methods are employed to examine the consistency and robustness of empirical findings from different inferential perspectives. This approach combines omnibus tests, post-hoc comparisons, paired statistical procedures, bootstrap estimation, confidence intervals, and effect-size measures to provide a more comprehensive assessment of model differences.
+
+
+
+\subsection{Confidence and Selective Prediction Analysis}
+
+\subsubsection{Predictive Confidence}
+
+For binary classification, predictive confidence is examined through the model's predicted probability distribution.
+
+For an observation \(x_i\), the maximum class probability may be expressed as:
+
+\[
+C(x_i)
+=
+\max\left(
+P(y=0\mid x_i),
+P(y=1\mid x_i)
+\right).
+\]
+
+The predicted class is:
+
+\[
+\hat{y}_i
+=
+\arg\max_{k\in\{0,1\}}
+P(y=k\mid x_i).
+\]
+
+Confidence is compared with observed correctness to examine whether highly confident predictions are consistently associated with correct outcomes.
+
+A distinction is maintained between confidence and uncertainty: a model's maximum predicted probability is a measure of its expressed confidence, not necessarily a calibrated estimate of the probability that its prediction is correct.
+
+\subsubsection{Confidence--Error Relationship}
+
+The study investigates the relationship between predictive confidence and classification error.
+
+The analysis examines whether incorrect predictions are concentrated among lower-confidence observations or whether highly confident errors remain present.
+
+This relationship is important because a model may produce high-confidence predictions without reliably identifying the observations on which it is likely to fail.
+
+\subsubsection{Selective Prediction and Risk--Coverage Analysis}
+
+Selective prediction evaluates the model's ability to abstain from making predictions on observations associated with lower confidence.
+
+Let \(g(x)\) denote a selection function:
+
+\[
+g(x)=
+\begin{cases}
+1, & C(x)\geq\tau,\\
+0, & C(x)<\tau,
+\end{cases}
+\]
+
+where \(\tau\) is a confidence threshold.
+
+Coverage is defined as:
+
+\[
+\mathrm{Coverage}(\tau)
+=
+\frac{1}{N}
+\sum_{i=1}^{N}g(x_i).
+\]
+
+Selective risk is defined as:
+
+\[
+R_{\mathrm{sel}}(\tau)
+=
+\frac{
+\sum_{i=1}^{N}
+\ell(\hat{y}_i,y_i)g(x_i)
+}{
+\sum_{i=1}^{N}g(x_i)
+},
+\]
+
+where \(\ell\) represents the selected classification loss.
+
+Risk coverage curves are plotted to examine how predictive risk changes as the model abstains from an increasing proportion of observations.
+
+The area under the risk--coverage curve may be used as a summary measure where the integration procedure and coverage range are explicitly defined.
+
+Selective classification provides a formal framework for examining the trade-off between prediction coverage and predictive risk (Geifman \& El-Yaniv, 2017).
+
+\subsection{Robustness and Stress Testing}
+
+\subsubsection{Controlled Feature Perturbation}
+
+The study evaluates model sensitivity under controlled modifications of input features.
+
+Perturbation experiments are designed to examine how changes in the input representation affect predictive performance, confidence estimates, and model explanations.
+
+Where numerical features are perturbed, the magnitude and method of perturbation are documented. Categorical modifications are restricted to valid or explicitly defined perturbation conditions.
+
+The purpose is to determine whether small or structured input changes produce disproportionate changes in model behavior.
+
+\subsubsection{Feature Destruction Analysis}
+
+Feature destruction experiments examine the effect of removing, masking, or otherwise degrading selected predictive information.
+
+The resulting performance changes are compared with the original evaluation configuration:
+
+\[
+\Delta M_j
+=
+M_{\mathrm{original}}
+-
+M_{\mathrm{destroyed},j},
+\]
+
+where \(M_{\mathrm{destroyed},j}\) denotes the metric obtained after modifying feature \(j\) or a defined feature group.
+
+
+
+\subsubsection{Randomized-Label Negative Control}
+
+Where implemented, randomized-label experiments are used as a negative control to investigate whether the experimental pipeline can detect predictive structure when the relationship between input features and target labels has been disrupted.
+
+A model that achieves unexpectedly strong performance under randomized labels may indicate information leakage, invalid partitioning, or an implementation error.
+
+The negative-control experiment therefore serves as a diagnostic procedure rather than a benchmark for model performance.
+
+\subsubsection{Interpretation of Stress-Test Results}
+
+Stress-test findings are interpreted within the specific perturbation conditions used in the experiments.
+
+Controlled feature corruption does not represent every naturally occurring distribution shift. Consequently, the results are not treated as universal evidence of robustness under arbitrary changes in deployment environments.
+
+\subsection{Explainability and Feature Attribution}
+
+\subsubsection{Explainability as an Independent Reliability Dimension}
+
+Explainability is incorporated to investigate whether the features and interactions used by a model remain interpretable and stable across evaluation conditions.
+
+The study distinguishes predictive performance from explanation reliability. A model may achieve strong predictive results while producing feature attributions that vary substantially across background samples, model specifications, or perturbations.
+
+Explanation stability is therefore treated as a separate empirical property rather than an automatic consequence of predictive accuracy.
+
+\subsubsection{Permutation Feature Importance}
+
+Permutation importance is used to estimate the reduction in model performance associated with disrupting the relationship between a selected feature and the target predictions.
+
+For feature \(j\), the importance estimate may be expressed as:
+
+\[
+I_j
+=
+M_{\mathrm{baseline}}
+-
+M_{\mathrm{permuted},j},
+\]
+
+where \(M_{\mathrm{baseline}}\) is the original evaluation metric and \(M_{\mathrm{permuted},j}\) is the metric after permuting feature \(j\).
+
+The procedure provides a model-agnostic assessment of feature relevance under the selected evaluation metric.
+
+Permutation importance is interpreted cautiously when predictors are strongly correlated because correlated features may substitute for one another and reduce the apparent importance of individual variables.
+
+\subsubsection{SHAP Feature Attribution}
+
+SHapley Additive exPlanations (SHAP) are used to estimate the contribution of individual features to model predictions.
+
+SHAP is grounded in Shapley-value allocation from cooperative game theory and provides a unified framework for additive feature attribution (Lundberg \& Lee, 2017).
+
+For a feature subset \(S\), the Shapley value for feature \(j\) is expressed as:
+
+\[
+\phi_j =
+\sum_{S\subseteq F\setminus\{j\}}
+\frac{|S|!(|F|-|S|-1)!}{|F|!}
+\left[
+f_{S\cup\{j\}}(x)
+-
+f_S(x)
+\right],
+\]
+
+where \(F\) represents the full feature set and \(f_S(x)\) represents the model output under the corresponding feature coalition.
+
+SHAP analysis is used to examine both global and local feature contributions.
+
+Global analysis summarizes attribution patterns across observations, while local analysis examines the contribution of features to individual predictions.
+
+The resulting explanations are interpreted as descriptions of model behavior under the selected explainer and background-distribution assumptions. They are not interpreted as causal effects.
+
+
+\subsection{Explanation Robustness and Stability Assessment}
+
+The study examines the stability of explanations under repeated sampling, background variation, and controlled perturbation conditions where supported by the implemented experiments.
+
+The objective is to determine whether the relative importance and contribution patterns of selected features remain consistent when the explanatory procedure is repeated under comparable conditions.
+
+Potential stability measures include:
+
+\begin{itemize}
+    \item Rank correlation between feature-importance rankings;
+    \item Similarity of attribution vectors;
+    \item Variation in feature-attribution magnitude;
+    \item Consistency of selected interaction rankings; and
+    \item Changes in explanations under controlled input perturbations.
+\end{itemize}
+
+Rank-based measures, including Spearman's rank correlation coefficient, may be used to quantify the consistency of feature rankings:
+
+\[
+\rho_s
+=
+1-
+\frac{6\sum_{i=1}^{n}d_i^2}
+{n(n^2-1)},
+\]
+
+where \(d_i\) represents the difference between the paired ranks of feature \(i\).
+
+High ranking similarity indicates that the relative ordering of features remains consistent across the compared explanations. It does not establish that the explanations are causally correct or that their absolute attribution values are unchanged.
+
+Explanation stability is treated as an important but distinct property of interpretability. Previous research has emphasized stability as a desirable characteristic of explanations and has demonstrated that explanation behavior can vary under changes in inputs and explanatory conditions (Alvarez-Melis \& Jaakkola, 2018).
+
+\subsection{Subgroup Performance and Fairness Auditing}
+
+Subgroup auditing is conducted to investigate whether aggregate model performance conceals differences in predictive behavior across identifiable population groups.
+
+Where suitable attributes are available, observations are partitioned into corresponding subgroups and evaluated using selected predictive metrics.
+
+The analysis may include:
+
+\begin{itemize}
+    \item Accuracy and error rates;
+    \item Precision and recall;
+    \item False-positive and false-negative behavior;
+    \item Probability-quality metrics; and
+    \item Differences in confidence and selective prediction behavior.
+\end{itemize}
+
+For a metric \(M\), the subgroup difference between groups \(a\) and \(b\) is expressed as:
+
+\[
+\Delta M_{a,b}
+=
+M_a-M_b.
+\]
+
+The analysis is intended to identify differences that may be obscured by overall dataset-level performance.
+
+Subgroup differences are interpreted descriptively and in the context of sample size, feature availability, dataset provenance, and target-label construction.
+
+The presence of a performance disparity does not independently establish discrimination, causation, or compliance with a formal fairness criterion. Similarly, the absence of an observed disparity does not establish that a model is universally fair.
+
+\subsection{Multi-Objective Evaluation and Pareto Analysis}
+
+Conventional model selection frequently emphasizes a single performance metric. However, the objectives of this study are inherently multi-dimensional.
+
+A classifier may achieve high discrimination while exhibiting weaker probability quality, unstable explanations, or subgroup disparities. Conversely, a model with slightly lower predictive performance may demonstrate more favorable behavior across other reliability dimensions.
+
+To examine these trade-offs, the study employs multi-objective comparisons and Pareto analysis.
+
+A model is considered Pareto-dominated when another model performs at least as well across all selected objectives and strictly better in at least one objective.
+
+Let the objective vector for model \(m\) be:
+
+\[
+\mathbf{f}(m)
+=
+\left[
+f_1(m),f_2(m),\ldots,f_k(m)
+\right],
+\]
+
+where the objectives represent selected predictive, probability-quality, explanation, or reliability measures.
+
+The Pareto-optimal set is defined as:
+
+\[
+\mathcal{P}
+=
+\left\{
+m\in\mathcal{M}:
+\nexists m'\in\mathcal{M}
+\text{ such that }m'\succ m
+\right\},
+\]
+
+where \(\mathcal{M}\) is the set of evaluated models and \(m'\succ m\) denotes Pareto dominance.
+
+Metric directions are standardized before comparison so that higher values consistently represent preferable outcomes.
+
+The analysis is intended to identify trade-offs rather than produce an unsupported universal ranking of classifiers. A Pareto-optimal model is not necessarily superior for every application; it is simply non-dominated under the selected objectives.
+
+
+\section{Datasets}
+
+The experimental workflow uses four binary-classification datasets. The names of the datasets as \texttt{adult},
+\texttt{breast\_cancer}, \texttt{diabetes\_readmission}, and
+\texttt{bank\_marketing}. The Adult and Bank Marketing data are commonly
+distributed through the UCI Machine Learning Repository; the Wisconsin
+Diagnostic Breast Cancer and Diabetes 130-US Hospitals datasets are also
+documented by UCI \citep{dua2017,wolberg1993,clore2014}.
+
+\begin{table}[H]
+\centering
+\caption{Datasets used in the WAVE experimental workflow.}
+\label{tab:datasets}
+\begin{tabularx}{\textwidth}{l r X X}
+\toprule
+\textbf{Dataset} & \textbf{Observations} & \textbf{Task description} & \textbf{Target} \\
+\midrule
+Adult Census Income & 48,842 & Census-derived income classification & Binary income class \\
+Wisconsin Diagnostic Breast Cancer & 569 & Classification from digitized fine-needle aspirate features & Benign/malignant class \\
+Diabetes 130-US Hospitals & 101,766 & Hospital encounter readmission classification & Readmission class \\
+Bank Marketing & 45,211 & Classification of term-deposit subscription & Subscription class \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The Wisconsin Diagnostic Breast Cancer dataset contains 569 observations
+and 30 real-valued features derived from digitized images of fine-needle
+aspirates \citep{wolberg1993}. The Diabetes 130-US Hospitals dataset
+represents clinical encounters from 130 United States hospitals over
+1999--2008 and concerns early readmission following discharge
+\citep{clore2014}. 
+
+\subsection{Target definition and data integrity}
+
+The binary targets to numeric labels, with class 1
+representing the positive class for probability-based evaluation. The
+Bank Marketing target is mapped from the original yes/no response to
+binary values. Dataset-level inventories, archive inspection, duplicate
+checks, data-type summaries, missingness reports, and metadata manifests
+are generated during data engineering.
+
+The initial Adult data processing reports the removal of 52 exact duplicate
+rows. The modelling validation output records the final train/test
+partition sizes shown in Table~\ref{tab:splits}. 
+
+\begin{table}[H]
+\centering
+\caption{Recorded stratified holdout partitions.}
+\label{tab:splits}
+\begin{tabular}{l r r r}
+\toprule
+\textbf{Dataset} & \textbf{Training} & \textbf{Testing} & \textbf{Total} \\
+\midrule
+Adult & 39,073 & 9,769 & 48,842 \\
+Breast cancer & 455 & 114 & 569 \\
+Diabetes readmission & 81,278 & 20,488 & 101,766 \\
+Bank marketing & 36,168 & 9,043 & 45,211 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Data Engineering and Exploratory Analysis}
+
+\subsection{Data engineering}
+
+The data-engineering stage creates a consistent project directory structure
+for raw data, processed data, metadata, and analytical outputs. Compressed
+archives are inventoried and inspected before extraction. Dataset-specific
+column definitions and target mappings are applied before processed
+datasets are written to columnar storage. The workflow also creates
+metadata manifests containing dataset dimensions, target definitions,
+excluded fields, and feature information.
+
+Exact duplicate records are inspected and handled during preprocessing.
+Identifiers and fields that could directly encode the target or otherwise
+invalidate the prediction task are considered for exclusion. All exclusions
+must be documented in the dataset manifest to preserve traceability.
+
+\subsection{Missingness and feature profiling}
+
+Exploratory analysis includes:
+\begin{itemize}
+  \item data types and feature counts;
+  \item missing-value counts and missingness percentages;
+  \item co-occurrence patterns among missing values;
+  \item numeric feature summaries and distribution plots;
+  \item categorical frequency and target-rate summaries;
+  \item constant and near-constant feature detection;
+  \item rank-based correlations among numeric features; and
+  \item feature-level audits before modelling.
+\end{itemize}
+
+For a feature \(X_j\), the observed missingness proportion is defined as
+\[
+  m_j = \frac{1}{n}\sum_{i=1}^{n}
+  \mathbb{I}(X_{ij}\text{ is missing}),
+\]
+where \(n\) is the number of observations and \(\mathbb{I}(\cdot)\) is
+the indicator function. Pairwise missingness co-occurrence can be
+summarized using the matrix
+\[
+  \mathbf{M}^{\mathsf T}\mathbf{M},
+\]
+where \(M_{ij}=1\) when feature \(j\) is missing for observation \(i\),
+and zero otherwise.
+
+The exploratory stage is descriptive. Correlations, target rates, and
+missingness patterns are not interpreted as causal relationships.
+
+\subsection{Preprocessing}
+
+The modelling workflow uses dataset-specific preprocessing pipelines.
+Numerical and categorical variables are identified from the training data.
+Preprocessing transformations are fitted within the modelling pipeline
+rather than being estimated using the held-out test data. This design is
+intended to reduce information leakage. Categorical variables are encoded
+for model compatibility, while numerical variables are transformed or
+scaled according to the estimator-specific pipeline.
+
+
+\section{Modelling Framework}
+
+\subsection{Candidate classifiers}
+
+Four candidate classifiers are evaluated:
+\begin{enumerate}[label=\arabic*.]
+  \item Logistic regression;
+  \item Extreme Gradient Boosting (XGBoost);
+  \item Light Gradient Boosting Machine (LightGBM); and
+  \item CatBoost.
+\end{enumerate}
+
+Logistic regression serves as the linear baseline. XGBoost, LightGBM,
+and CatBoost represent gradient-boosted tree approaches
+\citep{chen2016,ke2017,prokhorenkova2018}. The experiments
+also contains the earlier feature-selection and surrogate-modelling
+experiments using mutual information, a random-forest regressor teacher,
+and an XGBoost student. Those experiments are reported separately from
+the final four-model benchmark.
+
+\subsection{Holdout evaluation}
+
+A stratified 80:20 train/test split is used with random seed 42. For each
+dataset, stratification preserves the approximate class prevalence across
+the training and test partitions. The holdout test set is reserved for
+final model evaluation and is not used to fit preprocessing transformations.
+
+For observation \(i\), let \(y_i\in\{0,1\}\) denote the true label and
+\(\hat p_i\) the estimated probability of the positive class. The predicted
+class at threshold \(t\) is
+\[
+  \hat y_i(t)=
+  \begin{cases}
+    1, & \hat p_i\geq t,\\
+    0, & \hat p_i<t.
+  \end{cases}
+\]
+Unless otherwise specified, the experiment uses \(t=0.50\) for
+threshold-dependent classification metrics.
+
+\subsection{Repeated out-of-fold evaluation}
+
+The statistical evaluation workflow uses repeated stratified
+five-fold cross-validation with three repeats, yielding 15 fold-level
+evaluations per dataset and model. Out-of-fold predictions are stored
+with dataset, model, sample, fold, and prediction information. Integrity
+checks are applied to ensure that predictions are associated with the
+correct observations.
+
+For each observation \(i\), repeated out-of-fold probability predictions
+can be aggregated as
+\[
+  \bar p_i = \frac{1}{R_i}\sum_{r=1}^{R_i}\hat p_{ir},
+\]
+where \(R_i\) is the number of repeated out-of-fold predictions available
+for that observation. The aggregated predictions are used in subsequent
+sample-level confidence and quantile analyses.
+
+\subsection{Model tracking}
+
+The modelling workflow uses MLflow to record experiment runs and
+evaluation metrics. This supports traceability of model configurations
+and performance outputs. 
+
+\section{Evaluation Metrics}
+
+The project uses complementary metrics because no single metric captures
+all relevant aspects of binary classification.
+
+\subsection{Discrimination and classification metrics}
+
+Accuracy is
+\[
+  \mathrm{Accuracy}=
+  \frac{TP+TN}{TP+TN+FP+FN}.
+\]
+
+Precision is
+\[
+  \mathrm{Precision}=\frac{TP}{TP+FP},
+\]
+and recall (sensitivity) is
+\[
+  \mathrm{Recall}=\frac{TP}{TP+FN}.
+\]
+
+The F1-score is the harmonic mean of precision and recall:
+\[
+  F_1=2\cdot
+  \frac{\mathrm{Precision}\cdot\mathrm{Recall}}
+       {\mathrm{Precision}+\mathrm{Recall}}.
+\]
+
+ROC-AUC measures ranking discrimination across classification thresholds.
+Average precision summarizes the precision--recall curve and is included
+because the datasets have differing positive-class prevalences.
+
+\subsection{Probability quality}
+
+The Brier score is the mean squared difference between predicted
+probabilities and binary outcomes:
+\[
+  \mathrm{BS}=\frac{1}{n}\sum_{i=1}^{n}
+  (\hat p_i-y_i)^2.
+\]
+Lower values indicate smaller squared probability errors.
+
+Binary logarithmic loss is
+\[
+  \mathrm{LogLoss}=
+  -\frac{1}{n}\sum_{i=1}^{n}
+  \left[y_i\log(\hat p_i)
+  +(1-y_i)\log(1-\hat p_i)\right].
+\]
+Probabilities are clipped away from zero and one in the implementation
+to avoid undefined logarithms.
+
+\subsection{Confidence}
+
+For a binary classifier, the confidence assigned to observation \(i\) is
+defined as
+\[
+  c_i=\max(\hat p_i,1-\hat p_i).
+\]
+The classification correctness indicator is
+\[
+  z_i=\mathbb{I}\{\hat y_i=y_i\},
+\]
+and the classification error indicator is
+\[
+  e_i=1-z_i.
+\]
+The high-confidence error rate at threshold \(\tau\) is
+\[
+  \mathrm{HCER}(\tau)=
+  \frac{\sum_{i=1}^{n}\mathbb{I}(c_i\geq\tau)e_i}
+       {\sum_{i=1}^{n}\mathbb{I}(c_i\geq\tau)},
+\]
+provided that at least one observation meets the threshold. The experiment
+uses a confidence threshold of 0.90 in its high-confidence error analysis.
+
+\section{Statistical Analysis}
+
+\subsection{Bootstrap confidence intervals}
+
+Bootstrap resampling is used to estimate uncertainty in selected
+performance metrics. The experiment configuration specifies 2,000
+bootstrap replicates for the principal model-comparison analysis.
+For a metric \(\theta\), bootstrap estimates are
+\[
+  \hat\theta^{(b)} =
+  T\left(\mathcal{D}^{(b)}\right),
+  \qquad b=1,\ldots,B,
+\]
+where \(\mathcal{D}^{(b)}\) is a resampled dataset and \(B=2000\).
+A percentile confidence interval is calculated from the empirical
+bootstrap distribution:
+\[
+  \mathrm{CI}_{95\%}=
+  \left[
+  Q_{0.025}(\hat\theta^{(b)}),
+  Q_{0.975}(\hat\theta^{(b)})
+  \right].
+\]
+The resampling unit and pairing structure must be preserved as implemented
+in the experiment; independent resampling of paired predictions would
+invalidate paired comparisons.
+
+\subsection{McNemar's test}
+
+McNemar's test is used for paired comparisons of classification errors
+between two classifiers evaluated on the same observations. Let \(b\)
+denote the number of observations misclassified by model A but correctly
+classified by model B, and \(c\) the number misclassified by model B but
+correctly classified by model A. The uncorrected statistic is
+\[
+  \chi^2 =
+  \frac{(b-c)^2}{b+c}.
+\]
+The test focuses on discordant paired predictions rather than treating
+the two classifiers' predictions as independent samples.
+
+\subsection{Friedman omnibus test and post-hoc comparisons}
+
+The Friedman test is used to compare multiple classifiers across repeated
+evaluation blocks. If \(r_{ij}\) is the rank of classifier \(j\) in block
+\(i\), \(N\) is the number of blocks, and \(k\) is the number of
+classifiers, the Friedman statistic is
+\[
+  Q_F =
+  \frac{12N}{k(k+1)}
+  \left[
+  \sum_{j=1}^{k}\bar r_j^2
+  -\frac{k(k+1)^2}{4}
+  \right],
+\]
+where \(\bar r_j\) is the average rank of classifier \(j\).
+Post-hoc pairwise comparisons are conducted after the omnibus analysis
+using the procedure implemented in the experiment. The Nemenyi procedure
+is used for rank-based post-hoc comparisons where specified. This
+approach follows established recommendations for classifier comparison
+\citep{demsar2006}.
+
+\subsection{Corrected repeated-cross-validation comparisons}
+
+Pairwise comparisons across repeated cross-validation results use the
+Nadeau--Bengio corrected procedure. The purpose is to account for
+dependence among estimates arising from overlapping training and test
+partitions \citep{nadeau2003}. The experiment records mean differences,
+95\% confidence intervals, effect-size estimates, raw \(p\)-values,
+and Holm-adjusted \(p\)-values.
+
+\subsection{Multiplicity correction}
+
+The Holm procedure controls the family-wise error rate across a family
+of hypotheses. If the ordered raw \(p\)-values are
+\(p_{(1)}\leq\cdots\leq p_{(m)}\), the step-down procedure compares
+\(p_{(i)}\) with \(\alpha/(m-i+1)\). The experiment retains both raw and
+adjusted \(p\)-values and marks comparisons that remain significant
+after correction.
+
+\subsection{Effect sizes}
+
+The statistical workflow includes standardized paired differences
+(Cohen's \(d_z\)), Hedges' \(g\), and, in the confidence-error analysis,
+Cliff's delta. For paired differences \(d_i\),
+\[
+  d_z=\frac{\bar d}{s_d},
+\]
+where \(\bar d\) and \(s_d\) are the mean and standard deviation of
+the paired differences. Effect sizes complement \(p\)-values by
+describing the magnitude of observed differences.
+
+\subsection{Quantile regression of confidence and error}
+
+The experiment evaluates the relationship between prediction confidence
+and absolute probability error using quantile regression at
+\[
+  \tau\in\{0.10,0.25,0.50,0.75,0.90\}.
+\]
+For each dataset and model, confidence and absolute probability error
+are standardized before fitting:
+\[
+  Q_{\tau}(E_i\mid C_i)=
+  \beta_{0,\tau}+\beta_{1,\tau}C_i,
+\]
+where \(C_i\) is standardized confidence and
+\(E_i=|\hat p_i-y_i|\) is standardized absolute probability error.
+The coefficient \(\beta_{1,\tau}\) describes the conditional association
+between confidence and error at quantile \(\tau\). It is not interpreted
+as a causal effect.
+
+The analysis additionally calculates Spearman rank correlation between
+confidence and absolute probability error and compares the upper and
+lower confidence groups using effect-size statistics. The upper and
+lower groups are defined using the 80th and 20th confidence percentiles,
+respectively.
+
+\section{Selective Prediction}
+
+Selective prediction evaluates model performance when predictions are
+made only for observations meeting a confidence criterion. For a
+confidence threshold \(\tau\), the selected set is
+\[
+  \mathcal{S}_{\tau}=
+  \{i:c_i\geq\tau\}.
+\]
+Coverage is
+\[
+  \mathrm{Coverage}(\tau)=
+  \frac{|\mathcal{S}_{\tau}|}{n},
+\]
+and selective risk is the error rate among selected observations:
+\[
+  \mathrm{Risk}(\tau)=
+  \frac{\sum_{i\in\mathcal{S}_{\tau}}e_i}
+       {|\mathcal{S}_{\tau}|}.
+\]
+The experiment evaluates a range of target coverage levels:
+\[
+  \{1.00,0.95,0.90,0.85,0.80,0.75,0.70,0.60,
+  0.50,0.40,0.30,0.20,0.10\}.
+\]
+The resulting coverage--risk relationship describes the trade-off
+between the proportion of observations receiving an automated prediction
+and the error rate among those retained. Selective prediction is motivated
+by the reject-option framework \citep{geifman2017}.
+
+\section{Stress Testing and Impossibility-Oriented Experiments}
+
+\subsection{Controlled perturbations}
+
+Stress testing evaluates model behaviour under controlled changes to
+input features. The experiment defines perturbation levels
+\[
+  \lambda\in\{0.01,0.05,0.10,0.20,0.50\}
+\]
+and includes the following perturbation types:
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Numerical noise:} additive Gaussian noise is applied to
+  numerical variables, with scale proportional to the training-set
+  standard deviation.
+  \item \textbf{Missingness:} values are randomly masked according to
+  the selected perturbation severity.
+  \item \textbf{Categorical corruption:} selected categorical values are
+  replaced by values sampled from the training distribution.
+  \item \textbf{Combined perturbation:} numerical noise and categorical
+  corruption are applied together.
+\end{enumerate}
+
+For numerical feature \(j\), the perturbed value is
+\[
+  X'_{ij}=X_{ij}+\epsilon_{ij},
+  \qquad
+  \epsilon_{ij}\sim
+  \mathcal{N}(0,\lambda^2s_j^2),
+\]
+where \(s_j\) is the training-set standard deviation of feature \(j\).
+The perturbation analysis compares predictive metrics before and after
+the input changes. Prediction changes and explanation changes are treated
+as distinct outcomes.
+
+\subsection{Feature destruction}
+
+The impossibility-oriented experiment progressively destroys information
+in selected input features. Destruction levels include
+\[
+  \{0.25,0.50,0.75,1.00\}.
+\]
+The purpose is to observe whether model performance deteriorates as
+informative input structure is removed. These experiments provide
+empirical failure indicators; they do not establish mathematical
+impossibility results.
+
+\subsection{Random-label negative control}
+
+A negative-control experiment shuffles training labels to destroy the
+original association between predictors and outcomes. The model is then
+refitted and evaluated using the same general evaluation procedure.
+A model that continues to produce unexpectedly strong held-out
+performance under randomized labels may indicate leakage, an evaluation
+error, or an implementation problem. The negative control is therefore
+used as a diagnostic rather than as a competing predictive method.
+
+\section{Model Explainability}
+
+\subsection{Global and local SHAP analysis}
+
+The explainability workflow computes SHAP values for positive-class
+predictions. For an observation \(x\), the additive explanation is
+\[
+  f(x)=\phi_0+\sum_{j=1}^{p}\phi_j,
+\]
+where \(\phi_0\) is the baseline output and \(\phi_j\) is the attribution
+assigned to feature \(j\). SHAP values are computed using a model-specific
+tree explainer where supported and a model-agnostic explainer as a
+fallback \citep{lundberg2017}.
+
+Global feature importance is summarized using mean absolute SHAP value:
+\[
+  I_j^{\mathrm{SHAP}}=
+  \frac{1}{n}\sum_{i=1}^{n}|\phi_{ij}|.
+\]
+The experiment configuration uses a background sample of 100 observations,
+an explanation sample of 300 observations, a top-feature count of 20,
+and a high-confidence threshold of 0.90. It also examines high-confidence
+errors and the stability of feature rankings.
+
+\subsection{Permutation importance}
+
+Permutation importance evaluates the decrease in predictive performance
+after a feature is permuted. For a scoring function \(S\), feature \(j\),
+and permutation repeat \(r\),
+\[
+  PI_{jr}=S(f,X,y)-S(f,X_{\pi(j,r)},y),
+\]
+where \(X_{\pi(j,r)}\) is the dataset with feature \(j\) permuted.
+The workflow uses average precision as the scoring measure and records
+the mean and standard deviation over permutation repeats. The experiment
+configuration specifies 2,000 observations and three permutation repeats
+for the principal analysis.
+
+Permutation importance is compared with SHAP-based rankings using
+Spearman rank correlation. Agreement between these methods is treated
+as evidence of ranking consistency under the chosen evaluation setup,
+not proof that the rankings represent causal importance.
+
+\subsection{SHAP-IQ interaction analysis}
+
+Higher-order feature interactions are evaluated using SHAP-IQ
+\citep{fumagalli2023}. The experiment selects up to ten top features,
+uses a background sample of 50 observations, explains 20 observations,
+and sets the maximum interaction order to three. The estimation budget
+is 512.
+
+For a selected feature subset \(S\), the interaction analysis evaluates
+the contribution of feature coalitions up to the specified interaction
+order. Features outside the selected subset are fixed at reference
+values derived from the training background, as specified in the
+experiment. This restriction reduces computational cost but means the
+interaction results are conditional on the selected feature subset and
+reference construction.
+
+The workflow exports instance-level interaction values, aggregated
+interaction summaries, failure records, interaction heatmaps, and
+cross-model interaction comparisons.
+
+\section{Explanation Robustness}
+
+\subsection{Background-sample stability}
+
+Explanation robustness is evaluated by recomputing explanations under
+multiple background samples. The experiment uses three background repeats,
+40 observations per background sample, 20 explanation observations,
+and a top-\(k\) ranking size of 10. Rank correlation and top-\(k\)
+overlap are used to summarize the consistency of global feature
+importance rankings.
+
+For two rankings \(A\) and \(B\), top-\(k\) overlap is
+\[
+  O_k(A,B)=
+  \frac{|A_k\cap B_k|}{k},
+\]
+where \(A_k\) and \(B_k\) are the sets of the first \(k\) ranked
+features. Spearman's rank correlation is used to measure monotonic
+agreement between rankings.
+
+\subsection{Perturbation robustness}
+
+The explanation-robustness experiment compares explanations generated
+from clean and perturbed observations. It distinguishes prediction
+sensitivity from attribution sensitivity. This distinction is important:
+a prediction may remain nearly unchanged while the attribution
+distribution changes, or the prediction may change substantially while
+the global feature ranking remains relatively stable.
+
+The workflow records global importance drift, observation-level
+attribution drift, ranking agreement, and top-\(k\) overlap. Permutation
+SHAP is configured with an evaluation budget proportional to the number
+of features, using a multiplier of two.
+
+\subsection{Interpretation}
+
+Explanation robustness is treated as an empirical property of the
+explanation procedure under specified perturbations. It is not equivalent
+to explanation correctness, causal validity, or human interpretability.
+A stable explanation can still be systematically misleading if the
+underlying model or data are biased.
+
+\section{Subgroup Analysis and Fairness Audit}
+
+\subsection{Subgroup construction}
+
+The subgroup audit identifies candidate categorical and numerical
+attributes from the available feature columns. Priority terms include
+sex, gender, race, ethnicity, age, marital status, education, occupation,
+relationship, workclass, citizenship, payer, insurance, admission,
+discharge, and medical specialty.
+
+Categorical subgroups are considered only when they meet the minimum
+group-size requirement of 20 observations. The workflow limits the
+number of groups per attribute and avoids excessively high-cardinality
+attributes. For selected numerical attributes, quantile-based groups
+are constructed. The experiment limits each subgroup explanation sample
+to 30 observations and uses a background sample of 40 observations.
+
+\subsection{Subgroup predictive performance}
+
+For each eligible subgroup \(g\), the workflow calculates classification
+and probability metrics, including F1-score, ROC-AUC, average precision,
+and Brier score where estimable. A subgroup gap for metric \(M\) can be
+expressed as
+\[
+  \Delta_M(g,h)=M(g)-M(h),
+\]
+where \(g\) and \(h\) are two eligible groups defined by the same
+attribute. Bootstrap intervals are used for selected subgroup
+differences.
+
+The analysis is descriptive and depends on the availability and quality
+of subgroup attributes. A subgroup with insufficient sample size or
+only one observed class may not support every metric.
+
+\subsection{Subgroup explanation consistency}
+
+SHAP explanations are computed for eligible groups and compared using
+feature-ranking agreement and attribution summaries. The workflow
+examines whether different subgroups are associated with different
+feature importance patterns. These comparisons describe model behaviour;
+they do not establish that a feature has a causal effect within a
+subgroup.
+
+\subsection{Fairness interpretation and limitations}
+
+The subgroup analysis is not a complete fairness certification.
+It does not establish compliance with a particular legal standard, and
+its descriptive gaps should not be interpreted as proof of discrimination.
+Fairness conclusions depend on the target definition, the legitimacy
+of the features, the context of deployment, and the choice of fairness
+criterion. Established criteria such as equality of opportunity provide
+one possible formal framework, but they are not interchangeable with
+all subgroup performance comparisons \citep{hardt2016}.
+
+\section{Explanation--Performance Trade-off Analysis}
+
+The final synthesis workflow combines model-level predictive performance,
+explanation robustness, background stability, subgroup performance gaps,
+and subgroup explanation consistency. It also calculates correlations
+between selected model and explanation metrics and performs a Pareto
+analysis.
+
+For a model \(m\), a multi-objective representation may be written as
+\[
+  \mathbf{q}_m=
+  \left(
+  AP_m,\,
+  -BS_m,\,
+  F1_m,\,
+  S_m,\,
+  R_m,\,
+  -G_m
+  \right),
+\]
+where \(AP_m\) is average precision, \(BS_m\) is Brier score,
+\(S_m\) denotes explanation stability, \(R_m\) denotes explanation
+robustness, and \(G_m\) denotes a selected subgroup-gap summary.
+The signs indicate the preferred direction for each objective.
+This vector is a conceptual representation; the exact columns and
+directions used in the implemented Pareto routine must follow the
+output.
+
+A model is Pareto-dominated if another model is at least as good on
+all considered objectives and strictly better on at least one. The
+Pareto frontier therefore identifies non-dominated trade-offs rather
+than a single universally best model.
+
+
+
+\section{Results}
+
+\subsection{Exploratory Data Analysis}
+
+Exploratory Data Analysis (EDA) was conducted to examine
+the structural characteristics, target distributions,
+feature properties, and data-quality considerations of
+the four benchmark datasets. The analysis provided
+descriptive context for the subsequent preprocessing,
+model development, and predictive evaluation procedures.
+
+The four datasets represent distinct classification
+domains and exhibit differences in sample size, feature
+composition, class prevalence, and observational
+structure. These differences are important when
+interpreting model performance across datasets because
+the resulting evaluation metrics are influenced not
+only by the learning algorithms but also by the
+characteristics of the underlying prediction tasks.
+
+\subsubsection{Dataset Characteristics and Target Distribution}
+
+The benchmark incorporated four publicly available
+classification datasets: Adult Census Income,
+Wisconsin Diagnostic Breast Cancer, Diabetes 130-US
+Hospitals, and Bank Marketing. Their respective
+sample sizes and positive-class prevalence are
+summarized in Table~\ref{tab:eda_dataset_characteristics}.
+
+\begin{table}[htbp]
+\centering
+\caption{Dataset Characteristics and Positive-Class Prevalence}
+\label{tab:eda_dataset_characteristics}
+\begin{tabular}{lrrr}
+\hline
+\textbf{Dataset} &
+\textbf{Observations} &
+\textbf{Features} &
+\textbf{Positive Prevalence} \\
+\hline
+Adult Census Income & 48,842 & 14 & 23.93\% \\
+Wisconsin Diagnostic Breast Cancer & 569 & 30 & 36.84\% \\
+Diabetes 130-US Hospitals & 101,766 & 47 & 11.55\% \\
+Bank Marketing & 45,211 & 16 & 11.70\% \\
+\hline
+\end{tabular}
+\end{table}
+
+The datasets exhibit different degrees of class
+imbalance. Adult Census Income has a positive-class
+prevalence of approximately 23.93\%, while the
+Wisconsin Diagnostic Breast Cancer dataset has a
+higher positive-class prevalence of 36.84\%.
+Diabetes 130-US Hospitals and Bank Marketing exhibit
+lower positive-class prevalence, at approximately
+11.55\% and 11.70\%, respectively.
+
+These differences establish distinct classification
+conditions across the benchmark. In particular,
+the relatively low positive-class prevalence in
+the diabetes and bank-marketing tasks makes
+accuracy alone insufficient for evaluating
+minority-class identification. Precision, recall,
+F1-score, average precision, and threshold-dependent
+decision behaviour are therefore important
+complementary evaluation measures.
+
+The observed prevalence differences also provide
+context for interpreting precision-recall performance.
+Average precision is sensitive to the underlying
+positive-class prevalence, meaning that its values
+should be interpreted within the context of each
+dataset rather than treated as directly equivalent
+across datasets.
+
+\subsubsection{Numerical and Categorical Feature Distributions}
+
+The feature spaces differed substantially in their
+composition and measurement characteristics.
+Adult Census Income and Bank Marketing contain
+heterogeneous demographic, socioeconomic, and
+categorical variables. Diabetes 130-US Hospitals
+contains encounter-related and healthcare
+administrative variables, while Wisconsin Diagnostic
+Breast Cancer predominantly consists of continuous
+numerical measurements describing cell nuclei.
+
+These differences have implications for preprocessing
+and model representation. Numerical variables may
+exhibit different scales, skewness, and ranges,
+whereas categorical variables require appropriate
+encoding before being supplied to numerical
+learning algorithms.
+
+The heterogeneous feature composition of Adult,
+Diabetes, and Bank Marketing also introduces
+potential differences in feature cardinality and
+representation. In contrast, the predominantly
+numerical structure of the breast cancer dataset
+provides a comparatively homogeneous feature space.
+
+Feature distributions were examined descriptively
+to identify potential scale differences, skewness,
+and unusual observations. These characteristics
+were considered when determining suitable
+preprocessing operations and evaluating the
+behaviour of the benchmark models.
+
+No causal interpretation was assigned to the
+observed feature distributions or associations.
+The analysis was intended to characterize the
+available data and inform subsequent modelling
+decisions.
+
+\subsubsection{Data Quality and Structural Considerations}
+
+Data-quality inspection identified differences
+in duplication and observational structure across
+the four datasets.
+
+The Adult Census Income dataset contained 29
+exact duplicate records. The Wisconsin Diagnostic
+Breast Cancer dataset contained no exact duplicate
+records. Similarly, no exact duplicate records
+were identified in the Bank Marketing dataset.
+
+The Diabetes 130-US Hospitals dataset presented
+a more complex observational structure. Although
+it contained 101,766 encounter-level observations,
+these observations represented 71,518 unique
+patients. Furthermore, 16,773 patients had multiple
+encounters in the dataset.
+
+This repeated-patient structure is an important
+consideration when interpreting the diabetes
+benchmark. Multiple encounters associated with
+the same patient may introduce dependence between
+observations. If records from a single patient
+are distributed across training and testing
+partitions, the resulting evaluation may be
+affected by patient-level information leakage.
+
+Consequently, patient-level partitioning is
+particularly relevant to the validity of the
+diabetes evaluation. The interpretation of
+generalization performance must account for
+whether the experimental partitioning procedure
+prevents encounters from the same patient from
+appearing in both training and testing partitions.
+
+The data-quality findings also emphasize that
+the four datasets should not be treated as
+structurally interchangeable. Their differences
+represent distinct data characteristics that
+must be considered when interpreting the
+cross-dataset benchmark results.
+
+\subsubsection{Correlation and Feature Association}
+
+Feature association analysis was considered to
+examine relationships among explanatory variables
+and identify potential redundancy within the
+feature spaces.
+
+Correlation analysis is particularly relevant
+for datasets containing multiple numerical
+measurements that may describe related underlying
+characteristics. Strong associations between
+predictors may indicate overlapping information
+and may affect the interpretability of individual
+coefficient estimates in linear models.
+
+The breast cancer dataset contains multiple
+measurements describing related cell-nuclei
+characteristics. Such measurements may exhibit
+substantial inter-feature association because
+different variables can represent related
+geometric or morphological properties.
+
+Similarly, encoded categorical variables in
+heterogeneous datasets may introduce additional
+dependencies within the resulting design matrix.
+These relationships are particularly relevant
+when interpreting linear-model coefficients and
+multicollinearity diagnostics.
+
+Correlation and association findings were
+interpreted as descriptive relationships rather
+than evidence of causation. Furthermore, the
+presence of correlated predictors does not
+necessarily imply that predictive performance
+will deteriorate, particularly for nonlinear
+models capable of representing complex feature
+relationships.
+
+\subsubsection{Ordinary Least Squares Diagnostics}
+
+Ordinary Least Squares (OLS) diagnostics were
+conducted as supplementary linear-model
+assessments to examine the suitability and
+limitations of a linear specification across
+the benchmark datasets.
+
+The diagnostic analysis incorporated model
+summary statistics, variance inflation factors,
+residual-based tests, influence diagnostics,
+heteroscedasticity assessments, and design-matrix
+rank diagnostics. These analyses provide
+additional information about the relationships
+among explanatory variables and the behaviour
+of a linear probability model fitted to the
+binary classification targets.
+
+Because the target variables are binary, the
+OLS specification is interpreted as a
+linear probability model. Its residual
+variance is inherently dependent on the
+conditional probability of the positive class.
+Consequently, the conventional constant-variance
+assumption is not generally expected to hold.
+
+\paragraph{Model Summary and Linear Specification.}
+
+The OLS model summaries were examined to
+characterize the explanatory capacity and
+numerical properties of the fitted linear
+specifications. The corresponding model
+summary visualizations are presented in
+Figure~\ref{fig:ols_model_summary}.
+
+\begin{figure*}[htbp]
+\centering
+
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/adult_ols_model_summary.png}
+\caption{Adult Census Income}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/breast_cancer_ols_model_summary.png}
+\caption{Wisconsin Diagnostic Breast Cancer}
+\end{subfigure}
+
+\vspace{0.3cm}
+
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/diabetes_readmission_ols_model_summary.png}
+\caption{Diabetes 130-US Hospitals}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/bank_marketing_ols_model_summary.png}
+\caption{Bank Marketing}
+\end{subfigure}
+
+\caption{OLS model summary diagnostics across the four
+benchmark datasets.}
+\label{fig:ols_model_summary}
+\end{figure*}
+
+The summary statistics provide a descriptive
+reference for the fitted linear specifications.
+However, explanatory fit should not be interpreted
+as equivalent to classification performance.
+In particular, the OLS results do not establish
+the predictive superiority or inferiority of
+the nonlinear classifiers evaluated in the
+benchmark.
+
+\paragraph{Multicollinearity Assessment.}
+
+Variance Inflation Factors (VIFs) were examined
+to identify potential multicollinearity among
+the explanatory variables. VIF measures the
+extent to which the variance of an estimated
+regression coefficient is increased because
+of linear relationships between a predictor
+and the remaining explanatory variables.
+
+Figure~\ref{fig:ols_vif} presents the highest
+VIF values for each dataset.
+
+\begin{figure*}[htbp]
+\centering
+
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/adult_vif_diagnostics.png}
+\caption{Adult Census Income}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/breast_cancer_vif_diagnostics.png}
+\caption{Wisconsin Diagnostic Breast Cancer}
+\end{subfigure}
+
+\vspace{0.3cm}
+
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/diabetes_readmission_vif_diagnostics.png}
+\caption{Diabetes 130-US Hospitals}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/bank_marketing_vif_diagnostics.png}
+\caption{Bank Marketing}
+\end{subfigure}
+
+\caption{Variance Inflation Factor (VIF) diagnostics
+across the benchmark datasets. Dashed reference
+lines indicate VIF values of 5 and 10.}
+\label{fig:ols_vif}
+\end{figure*}
+
+The diagnostics indicate that multicollinearity
+is an important consideration in the linear
+specifications. In particular, related
+measurements in the breast cancer feature space
+and encoded variables in heterogeneous datasets
+may exhibit substantial linear dependencies.
+
+Elevated VIF values can increase coefficient
+variance and make individual coefficient
+estimates less stable. However, multicollinearity
+does not necessarily prevent a model from
+achieving useful predictive performance.
+The findings therefore primarily concern
+coefficient interpretation and the numerical
+properties of the linear specification.
+
+\paragraph{Residual and Heteroscedasticity Diagnostics.}
+
+Residual-based diagnostic tests were examined
+to assess departures from selected assumptions
+of conventional linear regression. The
+Breusch--Pagan test was used to examine
+heteroscedasticity, while the Jarque--Bera
+and Shapiro--Wilk tests were used to assess
+departures from residual normality.
+
+The RESET test was additionally considered
+as a diagnostic for potential functional-form
+misspecification.
+
+Figure~\ref{fig:ols_residual_tests} summarizes
+the reported diagnostic statistics and
+associated p-values.
+
+\begin{figure*}[htbp]
+\centering
+
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/residual_breusch_pagan_p.png}
+\caption{Breusch--Pagan p-values}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/residual_jarque_bera_p.png}
+\caption{Jarque--Bera p-values}
+\end{subfigure}
+
+\vspace{0.3cm}
+
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/residual_shapiro_p.png}
+\caption{Shapiro--Wilk p-values}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/residual_reset_p.png}
+\caption{RESET p-values}
+\end{subfigure}
+
+\caption{Residual-based OLS diagnostic test results
+across the benchmark datasets.}
+\label{fig:ols_residual_tests}
+\end{figure*}
+
+The Breusch--Pagan results indicated
+statistically significant evidence of
+heteroscedasticity across the four benchmark
+datasets at the conventional 0.05 significance
+level. This finding is consistent with the
+expected variance structure of linear
+probability models fitted to binary outcomes.
+
+The Jarque--Bera and Shapiro--Wilk results
+also indicated departures from residual
+normality. Such departures are not unexpected
+in binary-outcome linear models and should
+not be interpreted as evidence that the
+classification algorithms themselves are
+invalid.
+
+The residual diagnostic findings reinforce
+the importance of cautious interpretation
+of conventional OLS standard errors and
+inferential statistics. Heteroscedasticity-
+consistent covariance estimation, including
+HC3 adjustments, provides a supplementary
+approach for coefficient inference under
+non-constant residual variance.
+
+The RESET results are retained as an
+additional functional-form diagnostic.
+Their interpretation should be considered
+alongside the other residual assessments
+rather than as an independent measure of
+predictive adequacy.
+
+\paragraph{Influence and Leverage Diagnostics.}
+
+Influence diagnostics were examined to
+identify observations that may exert
+disproportionate influence on the fitted
+linear specifications. Cook's distance and
+leverage were considered as complementary
+measures of observation-level influence
+and unusual predictor configurations.
+
+Figure~\ref{fig:ols_influence} presents
+the reported maximum Cook's distance and
+maximum leverage values for each dataset.
+
+\begin{figure*}[htbp]
+\centering
+
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/adult_max_cooks_distance.png}
+\caption{Adult Census Income}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/breast_cancer_max_cooks_distance.png}
+\caption{Wisconsin Diagnostic Breast Cancer}
+\end{subfigure}
+
+\vspace{0.3cm}
+
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/diabetes_readmission_max_cooks_distance.png}
+\caption{Diabetes 130-US Hospitals}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/bank_marketing_max_cooks_distance.png}
+\caption{Bank Marketing}
+\end{subfigure}
+
+\caption{Maximum Cook's distance values reported by
+the OLS influence diagnostics.}
+\label{fig:ols_influence}
+\end{figure*}
+
+The influence diagnostics identify observations
+that warrant additional inspection when
+interpreting the fitted linear specifications.
+In particular, the diabetes dataset exhibited
+observations with unusually high leverage,
+including three observations with leverage
+values approaching unity in the corrected
+diagnostic outputs.
+
+High leverage does not necessarily indicate
+an erroneous observation. Rather, it indicates
+that the corresponding predictor configuration
+is unusual relative to the remaining design
+matrix and may have a substantial effect on
+the fitted model.
+
+The diagnostics were therefore treated as
+indicators for further inspection rather
+than as automatic criteria for removing
+observations.
+
+\paragraph{Design-Matrix Rank and Conditioning.}
+
+Rank diagnostics were examined to identify
+potential linear dependencies within the
+design matrices and assess their numerical
+conditioning. Effective rank and the number
+of dependent columns removed during the
+corrected diagnostic procedure were used
+to characterize the resulting design
+matrix structure.
+
+Figure~\ref{fig:ols_rank} presents the
+reported effective-rank and dependent-column
+diagnostics.
+
+\begin{figure*}[htbp]
+\centering
+
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/rank_effective_rank.png}
+\caption{Effective rank}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+{outputs/eda/plots/ols_diagnostics/rank_dependent_columns_removed.png}
+\caption{Dependent columns removed}
+\end{subfigure}
+
+\caption{Design-matrix rank diagnostics across
+the benchmark datasets.}
+\label{fig:ols_rank}
+\end{figure*}
+
+The rank diagnostics provide additional
+evidence of potential linear dependencies
+within the encoded predictor matrices.
+Such dependencies can affect the numerical
+stability of coefficient estimation and
+the interpretability of individual
+regression parameters.
+
+The corrected rank assessment is particularly
+relevant for heterogeneous datasets containing
+encoded categorical variables and related
+predictor measurements. Effective rank and
+dependent-column information should therefore
+be considered when interpreting the
+corresponding OLS coefficient estimates.
+
+\paragraph{HC3-Robust Coefficient Estimation.}
+
+Heteroscedasticity-consistent covariance
+estimation using the HC3 adjustment was
+included in the supplementary OLS diagnostic
+workflow to account for non-constant residual
+variance when estimating coefficient
+uncertainty.
+
+However, the current visualization pipeline
+did not generate the corresponding HC3
+coefficient plots because the exported
+coefficient file did not provide confidence
+interval columns or a standard-error column
+recognized by the plotting routine.
+
+Consequently, HC3 coefficient estimates
+are not interpreted visually in this
+subsection. Their numerical results should
+be reported only after the exported
+coefficient schema and confidence-interval
+calculations have been verified.
+
+\subsubsection{Exploratory Findings and Implications for Benchmarking}
+
+The exploratory analysis identified several
+dataset characteristics relevant to the
+interpretation of the subsequent benchmark.
+
+First, the four datasets exhibit different
+class-prevalence profiles and feature
+compositions. These differences establish
+distinct classification conditions and
+motivate the use of multiple predictive
+performance metrics rather than accuracy
+alone.
+
+Second, the heterogeneous feature structures
+and varying degrees of association among
+predictors introduce different preprocessing
+and representation considerations. The
+presence of multicollinearity is especially
+relevant to linear coefficient interpretation,
+although it does not automatically imply
+poor predictive performance.
+
+Third, the repeated-patient structure of
+the diabetes dataset represents an important
+partitioning consideration. Patient-level
+dependence must be addressed when evaluating
+the generalization of models to unseen
+patients.
+
+Finally, the OLS diagnostics revealed
+heteroscedasticity, non-normal residual
+behaviour, potential multicollinearity,
+and influential observations within the
+linear specifications. These findings
+provide additional context for interpreting
+linear-model behaviour and reinforce the
+importance of evaluating nonlinear
+classifiers through independent predictive
+performance and robustness assessments.
+
+Overall, the EDA findings establish that
+the benchmark datasets differ in both
+statistical and structural characteristics.
+These differences provide the descriptive
+foundation for the subsequent evaluation
+of predictive performance, confidence,
+selective prediction, robustness,
+explainability, and multi-objective
+model behaviour.
+
+\subsection{Dataset Partitions and Evaluation Coverage}
+
+The main benchmark evaluated four tabular binary-classification
+datasets using an 80:20 training--test partition with stratified
+sampling and a fixed random seed of 42. The resulting partitions
+are summarized in Table~\ref{tab:splits}. The benchmark included
+Logistic Regression, Extra Trees, Random Forest, XGBoost, LightGBM,
+and CatBoost.
+
+A separate repeated out-of-fold evaluation workflow examined four
+principal classifiers: Logistic Regression, XGBoost, LightGBM, and
+CatBoost. This workflow used three repetitions of five-fold
+stratified cross-validation, producing 15 fold-level estimates per
+classifier and dataset. 
+
+The six-model holdout benchmark and four-model repeated
+cross-validation workflow are treated as distinct experimental
+components. Their results are not combined as though they were
+generated from an identical model set or validation procedure.
+
+\subsection{Predictive Performance and Benchmark Results}
+
+The holdout results demonstrate that predictive performance varied
+across datasets and evaluation metrics. No classifier consistently
+dominated every dataset and performance dimension.
+
+For the Adult dataset, XGBoost achieved an average precision of
+0.8357 and an ROC-AUC of 0.9311, while LightGBM achieved a slightly
+higher F1-score of 0.7250 compared with 0.7222 for XGBoost.
+CatBoost achieved an F1-score of 0.7223 and an average precision
+of 0.8346. These results indicate relatively strong discrimination
+among the evaluated classifiers, although the differences between
+the leading gradient-boosting models were comparatively small.
+
+For the Breast Cancer dataset, the evaluated classifiers achieved
+high discrimination scores. LightGBM obtained an ROC-AUC of
+0.9924, an average precision of 0.9912, and an F1-score of
+0.9630. Random Forest also achieved an F1-score of 0.9630,
+while CatBoost and Extra Trees each obtained an F1-score of
+0.9500. These results should be interpreted cautiously because
+the holdout partition contained only 114 observations.
+
+For Bank Marketing, the leading models exhibited a different
+performance profile. XGBoost achieved an average precision of
+0.4679 and an ROC-AUC of 0.8071, whereas LightGBM achieved a
+higher F1-score of 0.3605. CatBoost obtained an ROC-AUC of
+0.8095, marginally exceeding the corresponding XGBoost and
+LightGBM values. Despite these discrimination results, recall
+remained relatively low at the default classification threshold.
+
+The Diabetes Readmission results revealed a more pronounced
+limitation in positive-class identification. LightGBM achieved an
+ROC-AUC of 0.6923 and an average precision of 0.2565, but its
+recall and F1-score at the default threshold of 0.5 were only
+0.0177 and 0.0346, respectively. This distinction illustrates
+why threshold-dependent classification metrics should be
+interpreted alongside threshold-independent discrimination
+metrics.
+
+Table~\ref{tab:holdout_selected} summarizes selected holdout
+results. The values are presented as dataset-specific observations
+rather than as a universal ranking of classifier families.
+
+\begin{table}[htbp]
+\centering
+\caption{Selected holdout benchmark results across the four datasets.}
+\label{tab:holdout_selected}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+\textbf{Dataset} & \textbf{Model} &
+\textbf{ROC-AUC} & \textbf{AP} &
+\textbf{F1} & \textbf{Brier} \\
+\midrule
+Adult & XGBoost
+& 0.9311 & 0.8357 & 0.7222 & 0.0863 \\
+Adult & LightGBM
+& 0.9306 & 0.8347 & 0.7250 & 0.0866 \\
+Adult & CatBoost
+& 0.9306 & 0.8346 & 0.7223 & 0.0866 \\
+\midrule
+Breast Cancer & LightGBM
+& 0.9924 & 0.9912 & 0.9630 & 0.0197 \\
+\midrule
+Bank Marketing & XGBoost
+& 0.8071 & 0.4679 & 0.3469 & 0.0804 \\
+Bank Marketing & LightGBM
+& 0.8066 & 0.4665 & 0.3605 & 0.0805 \\
+Bank Marketing & CatBoost
+& 0.8095 & 0.4641 & 0.3481 & 0.0803 \\
+\midrule
+Diabetes Readmission & LightGBM
+& 0.6923 & 0.2565 & 0.0346 & 0.0957 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+AP denotes average precision. Values are rounded to four decimal
+places. The table contains selected model--dataset combinations
+rather than the complete benchmark output.
+\end{minipage}
+\end{table}
+
+The ROC curves provide a complementary view of discrimination
+across classification thresholds. Figure~\ref{fig:combined_roc}
+presents the combined ROC results for the four datasets.
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.48\textwidth]
+    {outputs/model_benchmarking/plots/adult_combined_roc.png}
+    \includegraphics[width=0.48\textwidth]
+    {outputs/model_benchmarking/plots/breast_cancer_combined_roc.png}
+
+    \includegraphics[width=0.48\textwidth]
+    {outputs/model_benchmarking/plots/diabetes_readmission_combined_roc.png}
+    \includegraphics[width=0.48\textwidth]
+    {outputs/model_benchmarking/plots/bank_marketing_combined_roc.png}
+
+    \caption{Combined receiver operating characteristic curves
+    for the evaluated classifiers across the four benchmark datasets.}
+    \label{fig:combined_roc}
+\end{figure*}
+
+The average-precision comparisons are presented in
+Figure~\ref{fig:ap_comparison}. These comparisons are particularly
+relevant for datasets with imbalanced target distributions, where
+precision--recall performance provides information not fully
+captured by accuracy or ROC-AUC.
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.48\textwidth]
+    {outputs/model_benchmarking/plots/adult_average_precision_comparison.png}
+    \includegraphics[width=0.48\textwidth]
+    {outputs/model_benchmarking/plots/breast_cancer_average_precision_comparison.png}
+
+    \includegraphics[width=0.48\textwidth]
+    {outputs/model_benchmarking/plots/diabetes_readmission_average_precision_comparison.png}
+    \includegraphics[width=0.48\textwidth]
+    {outputs/model_benchmarking/plots/bank_marketing_average_precision_comparison.png}
+
+    \caption{Average-precision comparisons across the evaluated
+    classifiers and benchmark datasets.}
+    \label{fig:ap_comparison}
+\end{figure*}
+
+\subsection{Multi-Objective Evaluation and Pareto Analysis}
+
+The Pareto analysis examined model performance across multiple
+objectives rather than selecting a classifier using a single
+performance metric. The analysis considered predictive measures
+alongside probability-quality measures, including average
+precision, F1-score, and Brier score.
+
+The resulting Pareto summaries indicate that the leading model
+configurations differ by dataset. In the available Adult results,
+XGBoost and LightGBM both appear on the reported Pareto frontier.
+For Bank Marketing, XGBoost and LightGBM likewise represent
+different trade-offs between average precision and F1-score.
+The Breast Cancer results contain several non-dominated
+configurations, indicating that a single model does not optimize
+every reported objective simultaneously.
+
+These findings should not be interpreted as evidence that a
+Pareto-optimal model is universally superior. Pareto optimality
+is conditional on the objectives, evaluation data, and
+optimization directions selected for the analysis.
+
+Figure~\ref{fig:pareto_frontiers} presents the dataset-specific
+Pareto visualizations.
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.48\textwidth]
+    {outputs/model_benchmarking/pareto_analysis/adult_pareto_frontier.png}
+    \includegraphics[width=0.48\textwidth]
+    {outputs/model_benchmarking/pareto_analysis/breast_cancer_pareto_frontier.png}
+
+    \includegraphics[width=0.48\textwidth]
+    {outputs/model_benchmarking/pareto_analysis/diabetes_readmission_pareto_frontier.png}
+    \includegraphics[width=0.48\textwidth]
+    {outputs/model_benchmarking/pareto_analysis/bank_marketing_pareto_frontier.png}
+
+    \caption{Dataset-specific Pareto frontiers illustrating
+    trade-offs among the selected predictive and probability-quality
+    objectives.}
+    \label{fig:pareto_frontiers}
+\end{figure*}
+
+\subsection{Statistical Comparison and Inferential Results}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {outputs/statistical_analysis/plots/friedman_omnibus_heatmap.png}
+    \caption{Friedman omnibus test results across datasets and
+    evaluation metrics. Cell annotations indicate the reported
+    $p$-values, with statistical significance assessed at
+    $\alpha=0.05$.}
+    \label{fig:friedman_omnibus}
+\end{figure}
+
+The repeated cross-validation analysis was used to examine
+differences among the four principal classifiers across the
+evaluated datasets. The reported Friedman omnibus tests produced
+statistically significant results for several evaluation metrics.
+However, the findings were not uniform across all metrics.
+
+For the Adult dataset, the reported Friedman tests were
+significant for ROC-AUC, average precision, F1-score, Brier score,
+and log loss. The corresponding \(p\)-values were
+\(3.10\times10^{-7}\), \(3.48\times10^{-7}\),
+\(2.27\times10^{-7}\), \(6.28\times10^{-8}\), and
+\(1.73\times10^{-7}\), respectively.
+
+For Bank Marketing, the omnibus tests were also significant
+across the five reported metrics. The corresponding \(p\)-values
+were \(1.95\times10^{-8}\) for ROC-AUC,
+\(2.61\times10^{-6}\) for average precision,
+\(7.94\times10^{-8}\) for F1-score,
+\(3.37\times10^{-8}\) for Brier score, and
+\(8.27\times10^{-9}\) for log loss.
+
+For Breast Cancer, significant omnibus differences were
+reported for ROC-AUC (\(p=0.00428\)), average precision
+(\(p=0.0263\)), Brier score (\(p=0.0421\)), and log loss
+(\(p=0.00344\)). The F1-score comparison was not statistically
+significant (\(p=0.264\)).
+
+For Diabetes Readmission, the omnibus comparisons were
+significant for ROC-AUC, average precision, Brier score, and
+log loss. The F1-score comparison did not reach the conventional
+0.05 significance threshold (\(p=0.0560\)).
+
+These omnibus results indicate that classifier performance
+distributions differed under the reported repeated-validation
+procedure for several dataset--metric combinations. They do not,
+by themselves, identify which individual classifier pairs differ.
+Pairwise conclusions therefore require the corresponding
+post-hoc comparisons and multiplicity-adjusted results.
+
+An important inferential limitation concerns the dependence
+between repeated cross-validation estimates. Fold-level scores
+generated from repeated partitions are not independent
+observations. Consequently, the reported omnibus and
+post-hoc results must be interpreted in light of the dependence
+structure and the assumptions of the selected statistical
+procedures. The number of fold-level estimates should not be
+treated as an equivalent number of independent experimental
+replications.
+
+\subsection{Confidence and Selective Prediction}
+
+The confidence analysis examined whether model confidence
+was associated with prediction correctness. For the Adult
+dataset, the reported Spearman correlations between confidence
+and prediction error were negative across the four principal
+classifiers. The correlations were approximately
+\(-0.886\) for Logistic Regression and \(-0.956\) for
+XGBoost, LightGBM, and CatBoost.
+
+The Bank Marketing results similarly indicated negative
+confidence--error associations, with reported correlations
+approximately between \(-0.88\) and \(-0.92\). These findings
+suggest that higher model confidence was generally associated
+with lower prediction error in the evaluated outputs.
+
+Nevertheless, an association between confidence and error
+does not establish probability calibration. A model may rank
+predictions by relative confidence while still producing
+probabilities that do not correspond to empirical event
+frequencies. Confidence association and calibration should
+therefore remain distinct evaluation concepts.
+
+The selective-prediction experiment further examined the
+relationship between retained prediction coverage and selective
+risk. In the Adult CatBoost results, the reported risk decreased
+as coverage was reduced. Risk was approximately 12.65\% at
+100\% coverage, 9.25\% at 90\%, 6.19\% at 80\%,
+3.74\% at 70\%, and 1.96\% at 60\%.
+
+This pattern illustrates the operational trade-off associated
+with abstention: reducing the proportion of predictions retained
+can reduce the error rate among the remaining predictions.
+However, lower selective risk is achieved at the cost of
+excluding a larger proportion of cases from automatic prediction.
+The results should therefore be interpreted as a coverage--risk
+trade-off rather than as an unconditional improvement in model
+performance.
+
+The selective-prediction outputs were generated through the
+out-of-fold workflow. They should not be described as
+independent holdout estimates.
+
+Figure~\ref{fig:risk_coverage} presents the reported
+risk--coverage relationships.
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.48\textwidth]
+    {outputs/selective_prediction/adult_risk_coverage.png}
+    \includegraphics[width=0.48\textwidth]
+    {outputs/selective_prediction/breast_cancer_risk_coverage.png}
+
+    \includegraphics[width=0.48\textwidth]
+    {outputs/selective_prediction/diabetes_readmission_risk_coverage.png}
+    \includegraphics[width=0.48\textwidth]
+    {outputs/selective_prediction/bank_marketing_risk_coverage.png}
+
+    \caption{Risk--coverage relationships from the
+    out-of-fold selective-prediction analysis.}
+    \label{fig:risk_coverage}
+\end{figure*}
+
+\subsection{Robustness and Stress-Test Results}
+
+The stress-testing experiments examined model behaviour under
+controlled perturbations to the input data. These experiments
+included perturbations involving noise, missingness, and
+categorical feature alterations. Their purpose was to assess
+sensitivity to specified changes in the evaluation inputs,
+rather than to reproduce every form of real-world distribution
+shift.
+
+The Adult XGBoost stress-test output provides a particularly
+pronounced example. Under the reported severe perturbation,
+ROC-AUC decreased from approximately 0.9311 to 0.4565,
+while average precision decreased from approximately 0.8357
+to 0.2146. The reported Brier-score degradation was
+approximately 0.6516. The high-confidence error rate under
+this condition was approximately 76\%.
+
+In the combined Adult stress-test summary, the reported mean
+error increase was approximately 0.0998, accompanied by a
+Brier-score degradation of 0.0871. ROC-AUC decreased by
+approximately 0.2329, average precision by 0.3692, and
+F1-score by 0.3846.
+
+These observations indicate that predictive performance and
+confidence-related behaviour can deteriorate substantially
+under the specified perturbation conditions. In particular,
+the severe-stress results demonstrate that confidence should
+not automatically be interpreted as evidence of correctness
+when the evaluation inputs depart from the conditions under
+which the model was developed.
+
+The experiments do not establish how the models would behave
+under every naturally occurring distribution shift. Their
+interpretation is limited to the perturbation mechanisms and
+severity levels implemented in the experimental pipeline.
+
+Figure~\ref{fig:stress_results} summarizes the combined
+stress-test outputs across the four datasets.
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.48\textwidth]
+    {outputs/stress_testing/adult_combined_stress.png}
+    \includegraphics[width=0.48\textwidth]
+    {outputs/stress_testing/breast_cancer_combined_stress.png}
+
+    \includegraphics[width=0.48\textwidth]
+    {outputs/stress_testing/diabetes_readmission_combined_stress.png}
+    \includegraphics[width=0.48\textwidth]
+    {outputs/stress_testing/bank_marketing_combined_stress.png}
+
+    \caption{Combined stress-test results under the controlled
+    perturbation conditions applied to each dataset.}
+    \label{fig:stress_results}
+\end{figure*}
+
+\subsection{Impossibility Testing: Information Destruction and Feature Dependency}
+
+This section presents supplementary impossibility-testing experiments
+examining model behavior under controlled alterations to the information
+available in the input features. The experiments are intended to assess
+the extent to which predictive performance depends on retained information
+and feature relationships. They provide diagnostic evidence about model
+behavior under the specified experimental conditions and should not be
+interpreted as proof of universal impossibility, causal dependence, or
+real-world distributional robustness.
+
+\subsubsection{Information Destruction}
+
+Information destruction experiments examine predictive behavior when
+informative input information is deliberately disrupted or removed.
+The resulting performance changes provide an empirical indication of
+the models' dependence on the information retained in the input data.
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/statistical_analysis/impossibility_testing/adult_information_destruction.png}
+        \caption{Adult}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/statistical_analysis/impossibility_testing/breast_cancer_information_destruction.png}
+        \caption{Breast Cancer}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/statistical_analysis/impossibility_testing/diabetes_readmission_information_destruction.png}
+        \caption{Diabetes Readmission}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/statistical_analysis/impossibility_testing/bank_marketing_information_destruction.png}
+        \caption{Bank Marketing}
+    \end{subfigure}
+    \caption{Information destruction experiments across the four benchmark datasets.}
+    \label{fig:information_destruction}
+\end{figure}
+
+\subsubsection{Feature Dependency}
+
+Feature dependency experiments examine how predictive behavior changes
+under controlled disruptions to feature relationships. These results
+complement the information destruction experiments by providing another
+perspective on the dependence of predictive models on input structure.
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/statistical_analysis/impossibility_testing/adult_feature_dependency.png}
+        \caption{Adult}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/statistical_analysis/impossibility_testing/breast_cancer_feature_dependency.png}
+        \caption{Breast Cancer}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/statistical_analysis/impossibility_testing/diabetes_readmission_feature_dependency.png}
+        \caption{Diabetes Readmission}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/statistical_analysis/impossibility_testing/bank_marketing_feature_dependency.png}
+        \caption{Bank Marketing}
+    \end{subfigure}
+    \caption{Feature dependency experiments across the four benchmark datasets.}
+    \label{fig:feature_dependency}
+\end{figure}
+
+\subsection{Explainability and Feature Attribution}
+
+The explainability experiments used SHAP-based feature
+attribution to examine how the evaluated models distributed
+predictive contributions across input variables. The resulting
+plots provide model-specific descriptions of feature
+contributions and their variation across observations.
+
+The representative beeswarm plots in
+Figure~\ref{fig:shap_beeswarm} illustrate the distribution
+of SHAP values for selected model--dataset combinations.
+The selected configurations include XGBoost for Adult,
+CatBoost for Breast Cancer, LightGBM for Diabetes Readmission,
+and XGBoost for Bank Marketing.
+
+These visualizations should be interpreted as explanations
+of model behaviour rather than as evidence of causal effects.
+A feature with a large SHAP contribution may be influential
+to the fitted model without being a causal determinant of
+the target outcome. Similarly, attribution rankings may be
+affected by feature dependence, background-data selection,
+and the fitted model configuration.
+
+The teacher-surrogate experiment provides a separate
+assessment of whether a simpler surrogate can approximate
+the outputs of a teacher model. For the Adult dataset, the
+random-forest teacher achieved an ROC-AUC of 0.9218, while
+the XGBoost surrogate achieved an ROC-AUC of 0.9246.
+The reported surrogate fidelity was \(R^2=0.9785\),
+with an RMSE of 0.0409.
+
+These results indicate strong agreement under the reported
+surrogate-fidelity evaluation. However, fidelity measures
+how closely the surrogate approximates the teacher's
+outputs; it does not establish that either model is
+causally correct or that the resulting explanations are
+stable under changes in data or modelling assumptions.
+The teacher-surrogate experiment is therefore reported
+separately from the principal six-model benchmark.
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.48\textwidth]
+    {outputs/explainability/shap_analysis/plots/adult_xgboost_shap_beeswarm.png}
+    \includegraphics[width=0.48\textwidth]
+    {outputs/explainability/shap_analysis/plots/breast_cancer_catboost_shap_beeswarm.png}
+
+    \includegraphics[width=0.48\textwidth]
+    {outputs/explainability/shap_analysis/plots/diabetes_readmission_lightgbm_shap_beeswarm.png}
+    \includegraphics[width=0.48\textwidth]
+    {outputs/explainability/shap_analysis/plots/bank_marketing_xgboost_shap_beeswarm.png}
+
+    \caption{Representative SHAP beeswarm plots illustrating
+    model-specific feature attribution across the four datasets.}
+    \label{fig:shap_beeswarm}
+\end{figure*}
+
+
+
+\section{Discussion}
+
+\subsection{Predictive Performance Is Dataset-Dependent}
+
+The benchmark results reinforce the importance of evaluating
+classifiers across heterogeneous datasets. Although gradient-
+boosting models performed competitively in several experiments,
+their relative performance varied according to the dataset
+and evaluation metric.
+
+The Adult results illustrate that small differences in
+discrimination and threshold-dependent performance can produce
+different leading configurations. XGBoost achieved the highest
+reported average precision among the selected Adult models,
+whereas LightGBM achieved a slightly higher F1-score.
+Consequently, selecting a model based exclusively on one
+metric would obscure other aspects of its predictive behaviour.
+
+The Breast Cancer results demonstrate strong discrimination
+across several model families. Nevertheless, the relatively
+small holdout sample requires cautious interpretation.
+Differences between models should not be treated as
+substantively meaningful without considering uncertainty and
+the stability of the corresponding estimates.
+
+The Bank Marketing and Diabetes Readmission results highlight
+the limitations of relying on accuracy or ROC-AUC alone.
+In particular, the Diabetes Readmission LightGBM model
+achieved a nontrivial ROC-AUC while exhibiting extremely low
+recall at the default threshold. This suggests that ranking
+ability and operational classification performance can
+diverge, particularly when positive-class prevalence is low
+and the decision threshold is not optimized for the intended
+application.
+
+\subsection{Multi-Objective Evaluation and Model Selection}
+
+\begin{figure}[htbp]
+    \centering
+
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]
+        {outputs/model_benchmarking/pareto_analysis/adult_pareto_frontier.png}
+        \caption{Adult}
+        \label{fig:pareto_adult}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]
+        {outputs/model_benchmarking/pareto_analysis/breast_cancer_pareto_frontier.png}
+        \caption{Breast Cancer}
+        \label{fig:pareto_breast}
+    \end{subfigure}
+
+    \vspace{0.5em}
+
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]
+        {outputs/model_benchmarking/pareto_analysis/diabetes_readmission_pareto_frontier.png}
+        \caption{Diabetes Readmission}
+        \label{fig:pareto_diabetes}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]
+        {outputs/model_benchmarking/pareto_analysis/bank_marketing_pareto_frontier.png}
+        \caption{Bank Marketing}
+        \label{fig:pareto_bank}
+    \end{subfigure}
+
+    \caption{Dataset-specific Pareto frontiers illustrating
+    the non-dominated model configurations under the selected
+    multi-objective evaluation criteria.}
+    \label{fig:pareto_frontiers}
+\end{figure}
+
+The Pareto analysis provides a complementary perspective on
+model selection by considering several evaluation objectives
+simultaneously. A model may perform well in one dimension
+while being outperformed by another model in a different
+dimension. The resulting non-dominated configurations
+therefore represent alternative trade-offs rather than a
+single universally optimal solution.
+
+This distinction is important when predictive systems are
+deployed in settings where the consequences of false
+positives, false negatives, and unreliable probabilities
+differ. A model selected for discrimination may not be the
+most appropriate model when probability quality or
+threshold-dependent performance is prioritized.
+
+Accordingly, Pareto optimality should be understood as
+conditional on the selected objectives and evaluation
+procedure. It does not independently establish suitability
+for deployment.
+
+\subsection{Confidence, Selective Prediction, and Reliability}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/selective_prediction/adult_risk_coverage.png}
+        \caption{Adult}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/selective_prediction/breast_cancer_risk_coverage.png}
+        \caption{Breast Cancer}
+    \end{subfigure}
+
+    \vspace{0.5em}
+
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/selective_prediction/diabetes_readmission_risk_coverage.png}
+        \caption{Diabetes Readmission}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/selective_prediction/bank_marketing_risk_coverage.png}
+        \caption{Bank Marketing}
+    \end{subfigure}
+
+    \caption{Selective risk--coverage relationships across the
+    four evaluated datasets.}
+    \label{fig:selective_risk_coverage}
+\end{figure}
+
+The negative confidence error associations observed in
+the Adult and Bank Marketing experiments suggest that model
+confidence contains useful information about relative
+prediction risk in the evaluated outputs. The selective-
+prediction results further indicate that excluding lower-
+confidence predictions can reduce the error rate among
+retained cases.
+
+However, these findings do not establish that confidence
+is equivalent to calibrated probability. Confidence may
+provide a useful ranking of predictions by estimated
+reliability while remaining systematically overconfident
+or underconfident in absolute terms.
+
+The selective-prediction results also reveal an operational
+cost: lower selective risk is obtained by reducing coverage.
+In practical applications, this may require human review,
+additional data collection, or an alternative decision
+process for excluded observations. The appropriate
+coverage level therefore depends on the costs of incorrect
+predictions and abstentions.
+
+\subsection{Robustness Under Controlled Perturbations}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/stress_testing/adult_combined_stress.png}
+        \caption{Adult}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/stress_testing/breast_cancer_combined_stress.png}
+        \caption{Breast Cancer}
+    \end{subfigure}
+
+    \vspace{0.5em}
+
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/stress_testing/diabetes_readmission_combined_stress.png}
+        \caption{Diabetes Readmission}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/stress_testing/bank_marketing_combined_stress.png}
+        \caption{Bank Marketing}
+    \end{subfigure}
+
+    \caption{Model performance degradation under controlled
+    input perturbations across the four datasets.}
+    \label{fig:combined_stress}
+\end{figure}
+
+The stress-test results demonstrate that model behaviour
+can deteriorate under changes to the input data. The severe
+Adult XGBoost experiment is particularly illustrative,
+as discrimination declined substantially and confidence
+became less dependable under the specified perturbation.
+
+These results support the inclusion of stress testing in
+model evaluation. A model that performs well on an
+unperturbed test set may still be sensitive to changes in
+feature values, missingness, or categorical inputs.
+
+Nevertheless, controlled perturbations are not equivalent
+to naturally occurring distribution shifts. The experiments
+establish sensitivity to the implemented perturbation
+conditions, not universal robustness or generalization
+to every unseen environment.
+
+\subsection{Explainability and Surrogate Fidelity}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/explainability/shap_analysis/plots/adult_xgboost_shap_beeswarm.png}
+        \caption{Adult: XGBoost}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/explainability/shap_analysis/plots/breast_cancer_catboost_shap_beeswarm.png}
+        \caption{Breast Cancer: CatBoost}
+    \end{subfigure}
+
+    \vspace{0.5em}
+
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/explainability/shap_analysis/plots/diabetes_readmission_lightgbm_shap_beeswarm.png}
+        \caption{Diabetes: LightGBM}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\linewidth]
+        {outputs/explainability/shap_analysis/plots/bank_marketing_xgboost_shap_beeswarm.png}
+        \caption{Bank Marketing: XGBoost}
+    \end{subfigure}
+
+    \caption{SHAP feature-attribution summaries for representative
+    classifiers across the four datasets.}
+    \label{fig:shap_summary}
+\end{figure}
+
+The SHAP experiments provide a model-specific view of
+feature attribution across the four datasets. These
+explanations complement predictive metrics by revealing
+which variables contribute to model outputs and how
+contributions vary across observations.
+
+The high Adult teacher--surrogate fidelity result indicates
+that the XGBoost surrogate closely approximated the
+random-forest teacher under the reported evaluation.
+However, fidelity should not be conflated with explanatory
+correctness. A surrogate may accurately reproduce a
+teacher's behaviour while inheriting its limitations,
+including sensitivity to spurious associations or
+dataset-specific patterns.
+
+Likewise, SHAP values describe contributions to model
+outputs under a particular attribution procedure. They
+should not be interpreted as causal effects without
+additional causal assumptions and identification strategies.
+
+The explainability results therefore complement, rather
+than replace, predictive and robustness evaluation.
+
+\subsection{Statistical Evidence and Inferential Limitations}
+
+The statistical analyses were intended to assess whether
+observed model-performance differences were consistent
+with more than random variation in the evaluated
+validation results. Omnibus tests, post-hoc comparisons,
+paired procedures, bootstrap intervals, and effect-size
+estimates provide different forms of statistical evidence.
+
+These procedures must nevertheless be interpreted
+according to their assumptions. Repeated cross-validation
+produces dependent fold-level estimates because training
+sets overlap across folds and repetitions. Treating all
+fold-level observations as independent can lead to
+overconfident inference.
+
+Furthermore, statistical significance does not necessarily
+imply practical importance. Small metric differences may
+be statistically detectable while having limited
+operational consequences. Conversely, an apparently
+meaningful difference may remain uncertain when the
+evaluation sample is small.
+
+For these reasons, inferential conclusions should consider
+the estimated magnitude of differences, uncertainty
+intervals, multiplicity adjustment, and the dependence
+structure of the validation procedure.
+
+\subsection{Implications for Multi-Dimensional Model Evaluation}
+
+The findings collectively suggest that predictive
+performance, probability quality, confidence behaviour,
+selective prediction, robustness, and explainability
+capture different aspects of model behaviour.
+
+A classifier can achieve strong discrimination while
+performing poorly at a particular decision threshold.
+A model can exhibit useful confidence--error association
+without being calibrated. A surrogate can reproduce a
+teacher's outputs without establishing causal validity.
+Similarly, strong aggregate performance does not
+demonstrate consistent behaviour across all subgroups
+or under all perturbation conditions.
+
+The results therefore support a multi-dimensional
+evaluation approach in which these properties are
+measured and interpreted separately. This approach
+does not imply that every dimension can be reduced to
+a single reliability score. Rather, it makes the
+trade-offs and limitations of model behaviour more
+explicit.
+
+
+\section{Conclusion and Recommendations}
+
+The Cost of Confidence presents a multi-dimensional
+evaluation of tabular binary classifiers, examining
+predictive performance alongside probability quality,
+confidence behaviour, selective prediction, robustness,
+and explainability.
+
+The benchmark results demonstrate that classifier
+performance is dataset-dependent and that different
+evaluation metrics can favour different model
+configurations. The Pareto analysis further illustrates
+that model selection involves trade-offs among predictive
+and probability-quality objectives rather than a
+universally optimal classifier.
+
+The confidence and selective-prediction experiments
+show that confidence can be associated with prediction
+error and can support risk coverage analysis. However,
+confidence error association should not be equated
+with probability calibration. The controlled stress
+tests also demonstrate that model performance and
+confidence behaviour can deteriorate under specified
+input perturbations.
+
+The explainability experiments provide model-specific
+feature-attribution outputs, while the teacher-surrogate
+experiment demonstrates high reported fidelity on the
+Adult dataset. These findings complement predictive
+evaluation but do not establish causal validity or
+explanation stability.
+
+The central contribution of the research is its emphasis on
+the limitations of predictive performance as a
+stand-alone characterization of model reliability.
+Confidence, probability quality, robustness, and
+explanatory behaviour represent distinct evaluation
+dimensions and should not be assumed to follow
+automatically from strong predictive scores.
+
+Future work should strengthen calibration assessment
+through explicitly documented reliability diagrams
+and calibration metrics, validate explanation stability
+under systematic perturbations, and complete subgroup
+auditing using adequately supported subgroup samples
+and evaluation procedures. Further experiments should
+also examine naturally occurring distribution shifts
+and broaden the range of datasets and application
+domains.
+
+
+
+\begin{thebibliography}{}
+
+\bibitem[Chen and Guestrin(2016)]{chen2016}
+Chen, T., \& Guestrin, C. (2016).
+XGBoost: A scalable tree boosting system.
+In \textit{Proceedings of the 22nd ACM SIGKDD International Conference
+on Knowledge Discovery and Data Mining} (pp. 785--794).
+\url{https://doi.org/10.1145/2939672.2939785}
+
+\bibitem[Clore et~al.(2014)]{clore2014}
+Clore, J., Cios, K., DeShazo, J., \& Strack, B. (2014).
+\textit{Diabetes 130-US Hospitals for Years 1999--2008}
+[Data set]. UCI Machine Learning Repository.
+\url{https://doi.org/10.24432/C5230J}
+
+\bibitem[Dem\v{s}ar(2006)]{demsar2006}
+Dem\v{s}ar, J. (2006).
+Statistical comparisons of classifiers over multiple data sets.
+\textit{Journal of Machine Learning Research, 7}, 1--30.
+\url{https://jmlr.org/papers/v7/demsar06a.html}
+
+\bibitem[Dua and Graff(2017)]{dua2017}
+Dua, D., \& Graff, C. (2017).
+\textit{UCI Machine Learning Repository}.
+University of California, Irvine, School of Information and Computer Sciences.
+\url{https://archive.ics.uci.edu/}
+
+\bibitem[Fumagalli et~al.(2023)]{fumagalli2023}
+Fumagalli, F., Muschalik, M., Kolpaczki, P., H\"ullermeier, E.,
+\& Hammer, B. (2023).
+SHAP-IQ: Unified approximation of any-order Shapley interactions.
+In \textit{Advances in Neural Information Processing Systems, 36}.
+\url{https://proceedings.neurips.cc/paper_files/paper/2023/hash/264f2e10479c9370972847e96107db7f-Abstract-Conference.html}
+
+\bibitem[Geifman and El-Yaniv(2017)]{geifman2017}
+Geifman, Y., \& El-Yaniv, R. (2017).
+Selective classification for deep neural networks.
+In \textit{Advances in Neural Information Processing Systems, 30}.
+\url{https://papers.neurips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html}
+
+\bibitem[Guo et~al.(2017)]{guo2017}
+Guo, C., Pleiss, G., Sun, Y., \& Weinberger, K. Q. (2017).
+On calibration of modern neural networks.
+In \textit{Proceedings of the 34th International Conference on Machine
+Learning} (pp. 1321--1330). Proceedings of Machine Learning Research, 70.
+\url{https://proceedings.mlr.press/v70/guo17a.html}
+
+\bibitem[Hardt et~al.(2016)]{hardt2016}
+Hardt, M., Price, E., \& Srebro, N. (2016).
+Equality of opportunity in supervised learning.
+In \textit{Advances in Neural Information Processing Systems, 29}.
+\url{https://proceedings.neurips.cc/paper_files/paper/2016/hash/6a9659feb1216f14f7384ba499518b38-Abstract.html}
+
+\bibitem[Ke et~al.(2017)]{ke2017}
+Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q.,
+\& Liu, T.-Y. (2017).
+LightGBM: A highly efficient gradient boosting decision tree.
+In \textit{Advances in Neural Information Processing Systems, 30}.
+\url{https://papers.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}
+
+\bibitem[Lundberg and Lee(2017)]{lundberg2017}
+Lundberg, S. M., \& Lee, S.-I. (2017).
+A unified approach to interpreting model predictions.
+In \textit{Advances in Neural Information Processing Systems, 30}
+(pp. 4765--4774).
+\url{https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html}
+
+\bibitem[Nadeau and Bengio(2003)]{nadeau2003}
+Nadeau, C., \& Bengio, Y. (2003).
+Inference for the generalization error.
+\textit{Machine Learning, 52}, 239--281.
+\url{https://doi.org/10.1023/A:1024068626361}
+
+\bibitem[Prokhorenkova et~al.(2018)]{prokhorenkova2018}
+Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A. V.,
+\& Gulin, A. (2018).
+CatBoost: Unbiased boosting with categorical features.
+In \textit{Advances in Neural Information Processing Systems, 31}.
+\url{https://proceedings.neurips.cc/paper_files/paper/2018/file/14491b756b3a51daac41c24863285549-Paper.pdf}
+
+\bibitem[Wolberg et~al.(1993)]{wolberg1993}
+Wolberg, W., Mangasarian, O., Street, N., \& Street, W. (1993).
+\textit{Breast Cancer Wisconsin (Diagnostic)} [Data set].
+UCI Machine Learning Repository.
+\url{https://doi.org/10.24432/C5DW2B}
+
+\bibitem[Arjovsky et al.(2019)]{arjovsky2019}
+Arjovsky, M., Bottou, L., Gulrajani, I., \& Lopez-Paz, D. (2019).
+Invariant risk minimization.
+\textit{arXiv preprint arXiv:1907.02893}.
+\url{https://arxiv.org/abs/1907.02893}
+
+
+\bibitem[Bellman(1961)]{bellman1961}
+Bellman, R. (1961).
+\textit{Adaptive control processes: A guided tour}.
+Princeton University Press.
+
+\bibitem[Wolpert and Macready(1997)]{wolpert1997}
+Wolpert, D. H., \& Macready, W. G. (1997).
+No free lunch theorems for optimization.
+\textit{IEEE Transactions on Evolutionary Computation, 1}(1), 67--82.
+\url{https://doi.org/10.1109/4235.585893}
+
+\bibitem[Guyon and Elisseeff(2003)]{guyon2003}
+Guyon, I., \& Elisseeff, A. (2003).
+An introduction to variable and feature selection.
+\textit{Journal of Machine Learning Research, 3}, 1157--1182.
+\url{https://www.jmlr.org/papers/v3/guyon03a.html}
+
+\bibitem[Kohavi(1995)]{kohavi1995}
+Kohavi, R. (1995).
+A study of cross-validation and bootstrap for accuracy estimation and model selection.
+In \textit{Proceedings of the 14th International Joint Conference on Artificial Intelligence} (pp. 1137--1145).
+
+\bibitem[Efron and Tibshirani(1985)]{efron1985}
+Efron, B., \& Tibshirani, R. (1985).
+The bootstrap method for assessing statistical accuracy.
+\textit{Behaviormetrika, 12}, 1--35.
+
+\bibitem[Nadeau and Bengio(2003)]{nadeau2003}
+Nadeau, C., \& Bengio, Y. (2003).
+Inference for the generalization error.
+\textit{Machine Learning, 52}, 239--281.
+\url{https://doi.org/10.1023/A:1024068626366}
+
+\bibitem[Dem\v{s}ar(2006)]{demsar2006}
+Dem\v{s}ar, J. (2006).
+Statistical comparisons of classifiers over multiple data sets.
+\textit{Journal of Machine Learning Research, 7}, 1--30.
+\url{https://www.jmlr.org/papers/v7/demsar06a.html}
+
+\bibitem[Niculescu-Mizil and Caruana(2005)]{niculescu2005}
+Niculescu-Mizil, A., \& Caruana, R. (2005).
+Predicting good probabilities with supervised learning.
+In \textit{Proceedings of the 22nd International Conference on Machine Learning} (pp. 625--632).
+\url{https://doi.org/10.1145/1102351.1102430}
+
+\bibitem[Geifman and El-Yaniv(2017)]{geifman2017}
+Geifman, Y., \& El-Yaniv, R. (2017).
+Selective classification for deep neural networks.
+In \textit{Advances in Neural Information Processing Systems, 30}.
+
+\bibitem[Lundberg and Lee(2017)]{lundberg2017}
+Lundberg, S. M., \& Lee, S.-I. (2017).
+A unified approach to interpreting model predictions.
+In \textit{Advances in Neural Information Processing Systems, 30}.
+
+\bibitem[Fumagalli et al.(2023)]{fumagalli2023}
+Fumagalli, F., Muschalik, M., Kolpaczki, P., H\"ullermeier, E., \& Hammer, B. (2023).
+SHAP-IQ: Unified approximation of any-order Shapley interactions.
+In \textit{Advances in Neural Information Processing Systems, 36}.
+
+\bibitem[Alvarez-Melis and Jaakkola(2018)]{alvarezmeli2018}
+Alvarez-Melis, D., \& Jaakkola, T. S. (2018).
+Towards robust interpretability with self-explaining neural networks.
+\textit{Advances in Neural Information Processing Systems}.
+
+\bibitem[Tukey(1977)]{tukey1977}
+Tukey, J. W. (1977).
+\textit{Exploratory data analysis}.
+Addison-Wesley.
+
+\bibitem[James et al.(2021)]{james2021}
+James, G., Witten, D., Hastie, T., \& Tibshirani, R. (2021).
+\textit{An introduction to statistical learning: With applications in R}
+(2nd ed.). Springer.
+https://doi.org/10.1007/978-1-0716-1418-1
+
+
+\end{thebibliography}
+
+\input{appendix/additional_plots}
+
+
+\end{document}

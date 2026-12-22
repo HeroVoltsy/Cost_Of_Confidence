@@ -1,0 +1,46 @@
+{
+    "dataset": "adult",
+    "source": "/kaggle/working/wave_confidence/data/raw/adult/adult.data",
+    "rows_after_duplicate_removal": 48790,
+    "original_columns": 15,
+    "features_after_encoding": 108,
+    "exact_duplicates_removed": 52,
+    "excluded_features": [],
+    "target": "income",
+    "split_type": "stratified_random",
+    "training_rows": 39032,
+    "testing_rows": 9758,
+    "training_prevalence": 0.23941893830703012,
+    "testing_prevalence": 0.23939331830293092,
+    "teacher_target_metrics": {
+        "roc_auc": 0.9218300692498792,
+        "average_precision": 0.812651727448251,
+        "brier_score": 0.09271983691729742,
+        "log_loss": 0.29466405184201055,
+        "accuracy": 0.868620618979299
+    },
+    "student_target_metrics": {
+        "roc_auc": 0.924591493541969,
+        "average_precision": 0.8204773727031165,
+        "brier_score": 0.09154613382806677,
+        "log_loss": 0.2915112992368855,
+        "accuracy": 0.8727198196351711
+    },
+    "surrogate_fidelity": {
+        "r2": 0.9785185868652801,
+        "mae": 0.02785247954535336,
+        "rmse": 0.04094567777532948
+    },
+    "top_10_features": [
+        "cat__marital_status_Married-civ-spouse",
+        "num__capital_gain",
+        "num__age",
+        "num__education_num",
+        "cat__relationship_Husband",
+        "num__hours_per_week",
+        "num__capital_loss",
+        "cat__occupation_Exec-managerial",
+        "cat__sex_Female",
+        "cat__occupation_Other-service"
+    ]
+}

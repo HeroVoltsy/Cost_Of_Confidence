@@ -1,0 +1,104 @@
+{
+  "input_directory": "outputs/ols_diagnostics_corrected",
+  "output_directory": "outputs/eda/plots/ols_diagnostics",
+  "generated": [
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/adult_ols_model_summary.png",
+      "description": "OLS model summary"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/bank_marketing_ols_model_summary.png",
+      "description": "OLS model summary"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/breast_cancer_ols_model_summary.png",
+      "description": "OLS model summary"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/diabetes_readmission_ols_model_summary.png",
+      "description": "OLS model summary"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/adult_vif_diagnostics.png",
+      "description": "VIF multicollinearity diagnostics"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/bank_marketing_vif_diagnostics.png",
+      "description": "VIF multicollinearity diagnostics"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/breast_cancer_vif_diagnostics.png",
+      "description": "VIF multicollinearity diagnostics"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/diabetes_readmission_vif_diagnostics.png",
+      "description": "VIF multicollinearity diagnostics"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/residual_breusch_pagan_p.png",
+      "description": "Residual diagnostic metric: breusch_pagan_p"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/residual_jarque_bera_p.png",
+      "description": "Residual diagnostic metric: jarque_bera_p"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/residual_shapiro_p.png",
+      "description": "Residual diagnostic metric: shapiro_p"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/residual_reset_p.png",
+      "description": "Residual diagnostic metric: reset_p"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/residual_breusch_pagan_lm.png",
+      "description": "Residual diagnostic metric: breusch_pagan_lm"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/residual_shapiro_stat.png",
+      "description": "Residual diagnostic metric: shapiro_stat"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/adult_max_cooks_distance.png",
+      "description": "Influence diagnostic: max_cooks_distance"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/bank_marketing_max_cooks_distance.png",
+      "description": "Influence diagnostic: max_cooks_distance"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/breast_cancer_max_cooks_distance.png",
+      "description": "Influence diagnostic: max_cooks_distance"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/diabetes_readmission_max_cooks_distance.png",
+      "description": "Influence diagnostic: max_cooks_distance"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/adult_max_leverage.png",
+      "description": "Influence diagnostic: max_leverage"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/bank_marketing_max_leverage.png",
+      "description": "Influence diagnostic: max_leverage"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/breast_cancer_max_leverage.png",
+      "description": "Influence diagnostic: max_leverage"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/diabetes_readmission_max_leverage.png",
+      "description": "Influence diagnostic: max_leverage"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/rank_effective_rank.png",
+      "description": "Rank diagnostic: effective_rank"
+    },
+    {
+      "file": "outputs/eda/plots/ols_diagnostics/rank_dependent_columns_removed.png",
+      "description": "Rank diagnostic: dependent_columns_removed"
+    }
+  ],
+  "skipped": [],
+  "columns": {}
+}

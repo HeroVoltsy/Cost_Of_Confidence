@@ -1,0 +1,17 @@
+dataset,model,n_features,spearman_rank_correlation
+adult,catboost,14,0.8285714285714285
+adult,lightgbm,14,0.8241758241758241
+adult,logistic_regression,14,0.6835164835164835
+adult,xgboost,14,0.8153846153846154
+bank_marketing,catboost,15,0.825
+bank_marketing,lightgbm,15,0.8964285714285712
+bank_marketing,logistic_regression,15,0.8678571428571429
+bank_marketing,xgboost,15,0.8785714285714284
+breast_cancer,catboost,30,0.8751814731242887
+breast_cancer,lightgbm,30,0.34995555444765014
+breast_cancer,logistic_regression,30,0.7231249325371893
+breast_cancer,xgboost,30,0.5518974997961985
+diabetes_readmission,catboost,47,0.5749618016417284
+diabetes_readmission,lightgbm,47,0.6841980884505046
+diabetes_readmission,logistic_regression,47,0.42149059904860187
+diabetes_readmission,xgboost,47,0.402687999833412
