@@ -71,9 +71,7 @@ reliability \citep{guo2017}. Similarly, post-hoc explanations can provide
 information about model behaviour, but their usefulness depends on the
 stability of feature attributions under changes in background samples,
 perturbations, and model specifications. SHAP provides a unified framework
-for additive feature attribution \citep{lundberg2017}, while SHAP-IQ extends
-Shapley-based analysis to higher-order feature interactions
-\citep{fumagalli2023}.
+for additive feature attribution \citep{lundberg2017}.
 
 This research addresses these issues through a unified empirical
 evaluation framework. Rather than treating predictive performance, confidence,
@@ -1039,11 +1037,11 @@ The experimental workflow uses four binary-classification datasets. The names of
 \texttt{bank\_marketing}. The Adult and Bank Marketing data are commonly
 distributed through the UCI Machine Learning Repository; the Wisconsin
 Diagnostic Breast Cancer and Diabetes 130-US Hospitals datasets are also
-documented by UCI \citep{dua2017,wolberg1993,clore2014}.
+documented by UCI \citep{dua2017}.
 
 \begin{table}[H]
 \centering
-\caption{Datasets used in the WAVE experimental workflow.}
+\caption{Datasets used in the experimental workflow.}
 \label{tab:datasets}
 \begin{tabularx}{\textwidth}{l r X X}
 \toprule
@@ -1358,7 +1356,7 @@ approach follows established recommendations for classifier comparison
 \subsection{Corrected repeated-cross-validation comparisons}
 
 Pairwise comparisons across repeated cross-validation results use the
-Nadeau--Bengio corrected procedure. The purpose is to account for
+Nadeau-Bengio corrected procedure. The purpose is to account for
 dependence among estimates arising from overlapping training and test
 partitions \citep{nadeau2003}. The experiment records mean differences,
 95\% confidence intervals, effect-size estimates, raw \(p\)-values,
@@ -1539,25 +1537,6 @@ Spearman rank correlation. Agreement between these methods is treated
 as evidence of ranking consistency under the chosen evaluation setup,
 not proof that the rankings represent causal importance.
 
-\subsection{SHAP-IQ interaction analysis}
-
-Higher-order feature interactions are evaluated using SHAP-IQ
-\citep{fumagalli2023}. The experiment selects up to ten top features,
-uses a background sample of 50 observations, explains 20 observations,
-and sets the maximum interaction order to three. The estimation budget
-is 512.
-
-For a selected feature subset \(S\), the interaction analysis evaluates
-the contribution of feature coalitions up to the specified interaction
-order. Features outside the selected subset are fixed at reference
-values derived from the training background, as specified in the
-experiment. This restriction reduces computational cost but means the
-interaction results are conditional on the selected feature subset and
-reference construction.
-
-The workflow exports instance-level interaction values, aggregated
-interaction summaries, failure records, interaction heatmaps, and
-cross-model interaction comparisons.
 
 \section{Explanation Robustness}
 
@@ -1965,7 +1944,7 @@ as equivalent to classification performance.
 In particular, the OLS results do not establish
 the predictive superiority or inferiority of
 the nonlinear classifiers evaluated in the
-benchmark.
+model benchmark.
 
 \paragraph{Multicollinearity Assessment.}
 
@@ -2023,7 +2002,7 @@ The diagnostics indicate that multicollinearity
 is an important consideration in the linear
 specifications. In particular, related
 measurements in the breast cancer feature space
-and encoded variables in heterogeneous datasets
+and encoded variables in the heterogeneous datasets which
 may exhibit substantial linear dependencies.
 
 Elevated VIF values can increase coefficient
@@ -2091,7 +2070,7 @@ across the benchmark datasets.}
 \label{fig:ols_residual_tests}
 \end{figure*}
 
-The Breusch--Pagan results indicated
+The Breusch-Pagan results indicated
 statistically significant evidence of
 heteroscedasticity across the four benchmark
 datasets at the conventional 0.05 significance
@@ -2099,7 +2078,7 @@ level. This finding is consistent with the
 expected variance structure of linear
 probability models fitted to binary outcomes.
 
-The Jarque--Bera and Shapiro--Wilk results
+The Jarque-Bera and Shapiro-Wilk results
 also indicated departures from residual
 normality. Such departures are not unexpected
 in binary-outcome linear models and should
@@ -2115,13 +2094,6 @@ consistent covariance estimation, including
 HC3 adjustments, provides a supplementary
 approach for coefficient inference under
 non-constant residual variance.
-
-The RESET results are retained as an
-additional functional-form diagnostic.
-Their interpretation should be considered
-alongside the other residual assessments
-rather than as an independent measure of
-predictive adequacy.
 
 \paragraph{Influence and Leverage Diagnostics.}
 
@@ -2517,65 +2489,85 @@ Pareto visualizations.
 
 \subsection{Statistical Comparison and Inferential Results}
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.85\textwidth]
-    {outputs/statistical_analysis/plots/friedman_omnibus_heatmap.png}
-    \caption{Friedman omnibus test results across datasets and
-    evaluation metrics. Cell annotations indicate the reported
-    $p$-values, with statistical significance assessed at
-    $\alpha=0.05$.}
-    \label{fig:friedman_omnibus}
-\end{figure}
+Repeated stratified five-fold cross-validation, conducted over
+three repetitions, was used to compare the four principal
+classifiers across the evaluated datasets. This procedure
+generated fifteen fold-level performance estimates for each
+classifier and evaluation metric. Descriptive comparisons were
+based on the resulting fold-level distributions, while
+inferential comparisons accounted for the dependence induced
+by overlapping training and validation partitions.
 
-The repeated cross-validation analysis was used to examine
-differences among the four principal classifiers across the
-evaluated datasets. The reported Friedman omnibus tests produced
-statistically significant results for several evaluation metrics.
-However, the findings were not uniform across all metrics.
+The Friedman omnibus test was retained as an exploratory
+analysis of differences in classifier rankings. The original
+results indicated statistically significant omnibus
+differences across all five evaluation metrics for the Adult
+and Bank Marketing datasets. For Breast Cancer, significant
+results were obtained for ROC-AUC, average precision, Brier
+score, and log loss, whereas the F1-score comparison was not
+significant. For Diabetes Readmission, significant results
+were observed for ROC-AUC, average precision, Brier score,
+and log loss, while the F1-score comparison did not reach the
+conventional significance threshold.
 
-For the Adult dataset, the reported Friedman tests were
-significant for ROC-AUC, average precision, F1-score, Brier score,
-and log loss. The corresponding \(p\)-values were
-\(3.10\times10^{-7}\), \(3.48\times10^{-7}\),
-\(2.27\times10^{-7}\), \(6.28\times10^{-8}\), and
-\(1.73\times10^{-7}\), respectively.
+These omnibus findings were treated as exploratory rather
+than definitive inferential evidence. In particular, the
+fifteen fold-level estimates cannot be assumed to constitute
+independent experimental replications because repeated
+cross-validation partitions share overlapping training
+observations. Accordingly, conventional fold-level
+significance tests may underestimate uncertainty when this
+dependence is not accounted for.
 
-For Bank Marketing, the omnibus tests were also significant
-across the five reported metrics. The corresponding \(p\)-values
-were \(1.95\times10^{-8}\) for ROC-AUC,
-\(2.61\times10^{-6}\) for average precision,
-\(7.94\times10^{-8}\) for F1-score,
-\(3.37\times10^{-8}\) for Brier score, and
-\(8.27\times10^{-9}\) for log loss.
+For primary pairwise inference, the Nadeau--Bengio corrected
+resampled $t$-test was applied to paired fold-level
+performance differences between classifiers. This correction
+inflates the variance estimate to account for the dependence
+associated with repeated training and validation partitions.
+For each comparison, the corrected standard error was
+calculated as
 
-For Breast Cancer, significant omnibus differences were
-reported for ROC-AUC (\(p=0.00428\)), average precision
-(\(p=0.0263\)), Brier score (\(p=0.0421\)), and log loss
-(\(p=0.00344\)). The F1-score comparison was not statistically
-significant (\(p=0.264\)).
+\[
+SE_{\mathrm{corrected}} =
+\sqrt{
+\left(
+\frac{1}{n} +
+\frac{n_{\mathrm{validation}}}{n_{\mathrm{training}}}
+\right)s_d^2
+},
+\]
 
-For Diabetes Readmission, the omnibus comparisons were
-significant for ROC-AUC, average precision, Brier score, and
-log loss. The F1-score comparison did not reach the conventional
-0.05 significance threshold (\(p=0.0560\)).
+where $n$ denotes the number of paired fold-level estimates
+and $s_d^2$ denotes the sample variance of the paired
+performance differences. The resulting pairwise $p$-values
+were adjusted using the Holm procedure to control the
+family-wise error rate across the six classifier comparisons
+within each dataset--metric combination. A significance
+threshold of $\alpha=0.05$ was adopted.
 
-These omnibus results indicate that classifier performance
-distributions differed under the reported repeated-validation
-procedure for several dataset--metric combinations. They do not,
-by themselves, identify which individual classifier pairs differ.
-Pairwise conclusions therefore require the corresponding
-post-hoc comparisons and multiplicity-adjusted results.
+The corrected pairwise results were interpreted alongside
+the magnitude and direction of the observed performance
+differences. Statistical significance was not treated as
+evidence of practical superiority by itself, particularly
+when differences between classifiers were small. The
+analysis therefore distinguished statistical evidence of
+performance differences from their practical relevance.
 
-An important inferential limitation concerns the dependence
-between repeated cross-validation estimates. Fold-level scores
-generated from repeated partitions are not independent
-observations. Consequently, the reported omnibus and
-post-hoc results must be interpreted in light of the dependence
-structure and the assumptions of the selected statistical
-procedures. The number of fold-level estimates should not be
-treated as an equivalent number of independent experimental
-replications.
+The Nemenyi and Wilcoxon signed-rank analyses were retained
+as supplementary comparisons rather than the primary basis
+for confirmatory conclusions. Their results were interpreted
+cautiously because conventional procedures applied directly
+to repeated fold-level estimates do not, by themselves,
+resolve the dependence introduced by repeated
+cross-validation.
+
+the statistical comparison framework combined
+descriptive performance rankings, exploratory omnibus
+testing, and dependence-aware pairwise inference. This
+approach was intended to provide a more conservative
+assessment of differences among classifiers while
+acknowledging the limitations of inference based on a
+finite set of repeated cross-validation partitions.
 
 \subsection{Confidence and Selective Prediction}
 
@@ -2588,7 +2580,7 @@ classifiers. The correlations were approximately
 XGBoost, LightGBM, and CatBoost.
 
 The Bank Marketing results similarly indicated negative
-confidence--error associations, with reported correlations
+confidence-error associations, with reported correlations
 approximately between \(-0.88\) and \(-0.92\). These findings
 suggest that higher model confidence was generally associated
 with lower prediction error in the evaluated outputs.
@@ -2607,12 +2599,12 @@ as coverage was reduced. Risk was approximately 12.65\% at
 100\% coverage, 9.25\% at 90\%, 6.19\% at 80\%,
 3.74\% at 70\%, and 1.96\% at 60\%.
 
-This pattern illustrates the operational trade-off associated
-with abstention: reducing the proportion of predictions retained
+This pattern illustrates that the operational trade-off associated
+with abstention produces the reducing proportion of predictions retained
 can reduce the error rate among the remaining predictions.
 However, lower selective risk is achieved at the cost of
 excluding a larger proportion of cases from automatic prediction.
-The results should therefore be interpreted as a coverage--risk
+The results should therefore be interpreted as a coverage-risk
 trade-off rather than as an unconditional improvement in model
 performance.
 
@@ -2642,7 +2634,7 @@ risk--coverage relationships.
 
 \subsection{Robustness and Stress-Test Results}
 
-The stress-testing experiments examined model behaviour under
+The stress testing experiments examined model behaviour under
 controlled perturbations to the input data. These experiments
 included perturbations involving noise, missingness, and
 categorical feature alterations. Their purpose was to assess
@@ -2650,7 +2642,7 @@ sensitivity to specified changes in the evaluation inputs,
 rather than to reproduce every form of real-world distribution
 shift.
 
-The Adult XGBoost stress-test output provides a particularly
+The Adult XGBoost stress test output provides a particularly
 pronounced example. Under the reported severe perturbation,
 ROC-AUC decreased from approximately 0.9311 to 0.4565,
 while average precision decreased from approximately 0.8357
@@ -2843,40 +2835,100 @@ separately from the principal six-model benchmark.
 
 
 
-\section{Discussion}
+\section{Discussions}
 
 \subsection{Predictive Performance Is Dataset-Dependent}
 
 The benchmark results reinforce the importance of evaluating
-classifiers across heterogeneous datasets. Although gradient-
-boosting models performed competitively in several experiments,
-their relative performance varied according to the dataset
-and evaluation metric.
+classifiers across heterogeneous datasets rather than
+assuming that a model family will exhibit consistent
+performance across different prediction tasks. Although
+gradient-boosting models performed competitively across
+several experiments, their relative performance varied
+according to the dataset, evaluation metric, and
+characteristics of the target distribution. These findings
+suggest that predictive performance is conditional on the
+data and evaluation objective rather than an intrinsic
+property of a particular algorithm.
 
-The Adult results illustrate that small differences in
-discrimination and threshold-dependent performance can produce
-different leading configurations. XGBoost achieved the highest
-reported average precision among the selected Adult models,
-whereas LightGBM achieved a slightly higher F1-score.
-Consequently, selecting a model based exclusively on one
-metric would obscure other aspects of its predictive behaviour.
+The Adult results illustrate how model rankings can vary
+across evaluation criteria, even when the observed
+differences are relatively small. XGBoost achieved the
+highest average precision among the evaluated models
+(AP = 0.8357) and the highest ROC-AUC (0.9311), whereas
+LightGBM obtained a slightly higher F1-score (0.7250
+compared with 0.7222 for XGBoost). Their Brier scores
+were also similar, at 0.0866 for LightGBM and 0.0863
+for XGBoost. Although these results indicate competitive
+predictive behaviour across the two gradient-boosting
+configurations, they do not establish an unequivocal
+winner. Rather, they demonstrate that model selection
+depends partly on whether discrimination, threshold-
+dependent classification performance, or probability
+quality is prioritized.
 
-The Breast Cancer results demonstrate strong discrimination
-across several model families. Nevertheless, the relatively
-small holdout sample requires cautious interpretation.
-Differences between models should not be treated as
-substantively meaningful without considering uncertainty and
-the stability of the corresponding estimates.
+The Breast Cancer dataset exhibited particularly strong
+discrimination across multiple model families. For
+example, Random Forest and LightGBM both achieved an
+F1-score of 0.9630, while CatBoost attained a ROC-AUC
+of 0.9993 and an average precision of 0.9989. These
+results indicate strong separation between the classes
+within the evaluated holdout sample. Nevertheless, the
+test partition contained only 114 observations. The
+resulting estimates should therefore be interpreted
+cautiously, since a relatively small holdout sample can
+make performance estimates sensitive to individual
+observations. Near perfect discrimination on this
+partition should not, by itself, be interpreted as
+evidence of equivalent performance in independent
+populations or deployment environments.
 
-The Bank Marketing and Diabetes Readmission results highlight
-the limitations of relying on accuracy or ROC-AUC alone.
-In particular, the Diabetes Readmission LightGBM model
-achieved a nontrivial ROC-AUC while exhibiting extremely low
-recall at the default threshold. This suggests that ranking
-ability and operational classification performance can
-diverge, particularly when positive-class prevalence is low
-and the decision threshold is not optimized for the intended
-application.
+The Bank Marketing results further illustrate the
+limitations of relying on accuracy or ROC-AUC in
+isolation. Despite accuracy values of approximately
+0.895-0.896 and ROC-AUC values of approximately
+0.807-0.810 among the leading gradient-boosting
+models, recall remained comparatively low. XGBoost,
+for example, achieved a recall of 0.2382 and an
+F1-score of 0.3469, while LightGBM achieved a recall
+of 0.2505 and an F1-score of 0.3605 at the default
+classification threshold. Given the positive-class
+prevalence of approximately 11.7\%, these results
+highlight how aggregate accuracy can obscure limited
+identification of positive cases. A model may retain
+useful ranking ability while producing an operating
+point that captures only a relatively small proportion
+of the positive class.
+
+The Diabetes Readmission results provide an even more
+pronounced example of this distinction. LightGBM
+achieved a ROC-AUC of 0.6923 and an average precision
+of 0.2565, indicating some capacity to distinguish
+between positive and negative observations. However,
+at the default threshold of 0.5, its recall was only
+0.0177 and its F1-score was 0.0346. With a positive-
+class prevalence of approximately 11.6\%, this
+discrepancy indicates that ranking performance did
+not translate into effective positive-class
+identification under the evaluated decision threshold.
+Consequently, the result should not be interpreted
+solely as a failure of discrimination; it also
+demonstrates the importance of examining threshold
+selection and the operational consequences of the
+resulting classification decisions.
+
+Taken together, these findings demonstrate that
+predictive performance cannot be adequately
+characterized by a single metric or model ranking.
+Discrimination, threshold-dependent classification,
+and probability-based evaluation provide related but
+distinct perspectives on classifier behaviour.
+The differences observed across the four datasets
+therefore motivate a broader evaluation framework
+in which model performance is interpreted in
+relation to dataset characteristics, class
+distribution, and the intended decision objective.
+
 
 \subsection{Multi-Objective Evaluation and Model Selection}
 
@@ -2923,25 +2975,40 @@ application.
     \label{fig:pareto_frontiers}
 \end{figure}
 
-The Pareto analysis provides a complementary perspective on
-model selection by considering several evaluation objectives
-simultaneously. A model may perform well in one dimension
-while being outperformed by another model in a different
-dimension. The resulting non-dominated configurations
-therefore represent alternative trade-offs rather than a
-single universally optimal solution.
 
-This distinction is important when predictive systems are
-deployed in settings where the consequences of false
-positives, false negatives, and unreliable probabilities
-differ. A model selected for discrimination may not be the
-most appropriate model when probability quality or
-threshold-dependent performance is prioritized.
+The Pareto analysis provides a complementary perspective
+on model selection by evaluating competing performance
+objectives simultaneously. As illustrated in
+Figure~\ref{fig:pareto_frontiers}, the non-dominated
+configurations across the four datasets represent
+different combinations of predictive performance
+rather than a single configuration that consistently
+dominates all alternatives. This is important because
+improvements in one evaluation objective do not
+necessarily correspond to improvements in another.
 
-Accordingly, Pareto optimality should be understood as
-conditional on the selected objectives and evaluation
-procedure. It does not independently establish suitability
-for deployment.
+The Adult benchmark illustrates this trade-off.
+XGBoost achieved the highest average precision
+(AP = 0.8357), whereas LightGBM obtained a slightly
+higher F1-score (0.7250). Their respective Brier
+scores were also closely matched. These results
+demonstrate that even among competitive models,
+the preferred configuration depends on the relative
+importance assigned to discrimination, threshold-
+dependent performance, and probability quality.
+Consequently, selecting a model using only one
+objective may exclude configurations that offer
+advantages under other evaluation criteria.
+
+The same consideration becomes more consequential
+when the positive-class identification requirements
+of a task differ from its overall discrimination
+objectives. In the Bank Marketing and Diabetes
+Readmission experiments, the relatively low recall
+observed at the default classification threshold
+illustrates why a model's position under one set
+of benchmark metrics cannot fully characterize
+its operational suitability. 
 
 \subsection{Confidence, Selective Prediction, and Reliability}
 
@@ -2978,27 +3045,8 @@ for deployment.
     \label{fig:selective_risk_coverage}
 \end{figure}
 
-The negative confidence error associations observed in
-the Adult and Bank Marketing experiments suggest that model
-confidence contains useful information about relative
-prediction risk in the evaluated outputs. The selective-
-prediction results further indicate that excluding lower-
-confidence predictions can reduce the error rate among
-retained cases.
 
-However, these findings do not establish that confidence
-is equivalent to calibrated probability. Confidence may
-provide a useful ranking of predictions by estimated
-reliability while remaining systematically overconfident
-or underconfident in absolute terms.
-
-The selective-prediction results also reveal an operational
-cost: lower selective risk is obtained by reducing coverage.
-In practical applications, this may require human review,
-additional data collection, or an alternative decision
-process for excluded observations. The appropriate
-coverage level therefore depends on the costs of incorrect
-predictions and abstentions.
+The confidence error association results indicate that higher-confidence predictions generally exhibited lower error rates, with Spearman correlations ranging from $-0.886$ to $-0.956$ in the Adult dataset and approximately $-0.88$ to $-0.92$ in Bank Marketing. However, these associations reflect confidence ranking rather than probability calibration. This relationship is further illustrated by the Adult CatBoost risk--coverage analysis, where selective risk decreased from $12.65\\%$ at full coverage to $9.25\\%$, $6.19\\%$, $3.74\\%$, and $1.96\\%$ at coverage levels of $90\\%$, $80\\%$, $70\\%$, and $60\\%$, respectively. Although excluding lower-confidence predictions reduced errors among retained observations, it also increased abstention, requiring approximately $40\\%$ of predictions to be withheld at $60\\%$ coverage. These results are based on out-of-fold predictions and should not be interpreted as independent deployment estimates. Overall, confidence-based selective prediction can improve the reliability of retained predictions, but confidence ranking, probability calibration, and selective risk remain distinct evaluation dimensions.
 
 \subsection{Robustness Under Controlled Perturbations}
 
@@ -3035,22 +3083,37 @@ predictions and abstentions.
     \label{fig:combined_stress}
 \end{figure}
 
-The stress-test results demonstrate that model behaviour
-can deteriorate under changes to the input data. The severe
-Adult XGBoost experiment is particularly illustrative,
-as discrimination declined substantially and confidence
-became less dependable under the specified perturbation.
 
-These results support the inclusion of stress testing in
-model evaluation. A model that performs well on an
-unperturbed test set may still be sensitive to changes in
-feature values, missingness, or categorical inputs.
+The stress-test results demonstrate that predictive
+performance can deteriorate substantially under
+controlled input perturbations. The severe Adult
+XGBoost experiment illustrates this sensitivity:
+ROC-AUC declined from $0.9311$ to $0.4565$,
+while average precision decreased from $0.8357$
+to $0.2146$. The Brier score also increased by
+$0.6516$, indicating substantial deterioration
+in probability-based prediction quality.
 
-Nevertheless, controlled perturbations are not equivalent
-to naturally occurring distribution shifts. The experiments
-establish sensitivity to the implemented perturbation
-conditions, not universal robustness or generalization
-to every unseen environment.
+The combined stress experiment further showed
+performance degradation at a severity level of
+$0.50$. Across the evaluated conditions, the
+mean error increased by $0.0998$, Brier score
+degradation reached $0.0871$, and ROC-AUC and
+average precision declined by $0.2329$ and
+$0.3692$, respectively. These results indicate
+that strong performance on an unperturbed
+holdout set does not necessarily imply
+resilience to changes in input characteristics.
+
+The findings support the inclusion of controlled
+stress testing in model evaluation. However,
+synthetic perturbations do not fully represent
+naturally occurring distribution shifts.
+The results therefore demonstrate sensitivity
+to the implemented perturbation conditions,
+rather than universal robustness or guaranteed
+performance under unseen deployment
+environments.
 
 \subsection{Explainability and Surrogate Fidelity}
 
@@ -3087,131 +3150,69 @@ to every unseen environment.
     \label{fig:shap_summary}
 \end{figure}
 
-The SHAP experiments provide a model-specific view of
-feature attribution across the four datasets. These
-explanations complement predictive metrics by revealing
-which variables contribute to model outputs and how
-contributions vary across observations.
 
-The high Adult teacher--surrogate fidelity result indicates
-that the XGBoost surrogate closely approximated the
-random-forest teacher under the reported evaluation.
-However, fidelity should not be conflated with explanatory
-correctness. A surrogate may accurately reproduce a
-teacher's behaviour while inheriting its limitations,
-including sensitivity to spurious associations or
-dataset-specific patterns.
+The explainability analysis provides insight into model behaviour through SHAP feature attribution and teacher--surrogate comparisons. Surrogate fidelity was consistently high across the four datasets, with $R^2$ values of $0.9785$ for Adult, $0.9917$ for Breast Cancer, $0.9374$ for Diabetes, and $0.9163$ for Bank Marketing. These results indicate that the surrogate models closely approximated their respective teacher models' predictions. However, high surrogate fidelity does not establish predictive correctness or explain whether the learned relationships are causally valid. Similarly, SHAP values describe feature contributions to model predictions rather than causal effects. Therefore, explainability results should be interpreted as tools for understanding model behaviour, not as independent evidence of predictive reliability.
 
-Likewise, SHAP values describe contributions to model
-outputs under a particular attribution procedure. They
-should not be interpreted as causal effects without
-additional causal assumptions and identification strategies.
-
-The explainability results therefore complement, rather
-than replace, predictive and robustness evaluation.
 
 \subsection{Statistical Evidence and Inferential Limitations}
 
-The statistical analyses were intended to assess whether
-observed model-performance differences were consistent
-with more than random variation in the evaluated
-validation results. Omnibus tests, post-hoc comparisons,
-paired procedures, bootstrap intervals, and effect-size
-estimates provide different forms of statistical evidence.
 
-These procedures must nevertheless be interpreted
-according to their assumptions. Repeated cross-validation
-produces dependent fold-level estimates because training
-sets overlap across folds and repetitions. Treating all
-fold-level observations as independent can lead to
-overconfident inference.
+The statistical comparisons provide additional evidence of performance differences among the evaluated models, although their interpretation is constrained by the dependence between repeated cross-validation estimates. While the Friedman, Nemenyi, and Wilcoxon procedures identified differences across several dataset--metric combinations, these results should be interpreted cautiously because repeated folds are not fully independent observations. Statistical significance also does not necessarily indicate practical importance, particularly when observed performance differences are small. Accordingly, model comparisons should consider effect magnitudes, uncertainty, and the consistency of results across evaluation metrics rather than relying exclusively on adjusted $p$-values. These limitations emphasize the need for cautious interpretation of inferential results and prevent statistical significance from being treated as definitive evidence of general model superiority.
 
-Furthermore, statistical significance does not necessarily
-imply practical importance. Small metric differences may
-be statistically detectable while having limited
-operational consequences. Conversely, an apparently
-meaningful difference may remain uncertain when the
-evaluation sample is small.
-
-For these reasons, inferential conclusions should consider
-the estimated magnitude of differences, uncertainty
-intervals, multiplicity adjustment, and the dependence
-structure of the validation procedure.
 
 \subsection{Implications for Multi-Dimensional Model Evaluation}
 
-The findings collectively suggest that predictive
+
+The findings demonstrate that model reliability cannot be established through predictive performance alone. Discrimination, probability quality, confidence estimation, selective prediction, robustness, and explainability capture distinct aspects of model behaviour. Across the four datasets, strong performance in one dimension did not consistently translate into strength across others, highlighting the limitations of relying on a single metric or model ranking. The results therefore support a multi-dimensional evaluation framework in which predictive performance is considered alongside uncertainty, selective risk, sensitivity to perturbations, and interpretability. Ultimately, reliable model selection requires evaluating not only how accurately a model predicts, but also how confidently, consistently, and robustly it performs under the conditions relevant to its intended application.
+
+
+
+
+\section{Conclusions and Recommendations}
+
+This study presents a multi-dimensional evaluation of
+tabular binary classifiers, examining predictive
 performance, probability quality, confidence behaviour,
-selective prediction, robustness, and explainability
-capture different aspects of model behaviour.
+selective prediction, robustness, and explainability.
 
-A classifier can achieve strong discrimination while
-performing poorly at a particular decision threshold.
-A model can exhibit useful confidence--error association
-without being calibrated. A surrogate can reproduce a
-teacher's outputs without establishing causal validity.
-Similarly, strong aggregate performance does not
-demonstrate consistent behaviour across all subgroups
-or under all perturbation conditions.
+The results demonstrate that classifier performance is
+dataset-dependent and that different evaluation metrics
+can favour different model configurations. The Pareto
+analysis further highlights the trade-offs involved in
+model selection, with no single configuration
+consistently optimal across all evaluated objectives.
+Confidence-based experiments also demonstrate
+associations between confidence and prediction error,
+while selective prediction reduces risk among retained
+predictions at the cost of coverage. However, confidence
+ranking does not establish probability calibration, and
+controlled stress tests reveal substantial performance
+degradation under specified input perturbations.
 
-The results therefore support a multi-dimensional
-evaluation approach in which these properties are
-measured and interpreted separately. This approach
-does not imply that every dimension can be reduced to
-a single reliability score. Rather, it makes the
-trade-offs and limitations of model behaviour more
-explicit.
+Explainability experiments provide feature-attribution
+insights, while teacher--surrogate comparisons demonstrate
+high predictive fidelity across the evaluated datasets.
+Nevertheless, neither feature attribution nor surrogate
+fidelity establishes causal validity or explanation
+stability.
 
-
-\section{Conclusion and Recommendations}
-
-The Cost of Confidence presents a multi-dimensional
-evaluation of tabular binary classifiers, examining
-predictive performance alongside probability quality,
-confidence behaviour, selective prediction, robustness,
-and explainability.
-
-The benchmark results demonstrate that classifier
-performance is dataset-dependent and that different
-evaluation metrics can favour different model
-configurations. The Pareto analysis further illustrates
-that model selection involves trade-offs among predictive
-and probability-quality objectives rather than a
-universally optimal classifier.
-
-The confidence and selective-prediction experiments
-show that confidence can be associated with prediction
-error and can support risk coverage analysis. However,
-confidence error association should not be equated
-with probability calibration. The controlled stress
-tests also demonstrate that model performance and
-confidence behaviour can deteriorate under specified
-input perturbations.
-
-The explainability experiments provide model-specific
-feature-attribution outputs, while the teacher-surrogate
-experiment demonstrates high reported fidelity on the
-Adult dataset. These findings complement predictive
-evaluation but do not establish causal validity or
-explanation stability.
-
-The central contribution of the research is its emphasis on
-the limitations of predictive performance as a
-stand-alone characterization of model reliability.
-Confidence, probability quality, robustness, and
-explanatory behaviour represent distinct evaluation
-dimensions and should not be assumed to follow
-automatically from strong predictive scores.
+The central contribution of this study is demonstrating
+that predictive performance alone is insufficient to
+characterize model reliability. Discrimination,
+probability quality, confidence, selective risk,
+robustness, and explainability represent distinct
+evaluation dimensions that require complementary
+assessment.
 
 Future work should strengthen calibration assessment
-through explicitly documented reliability diagrams
-and calibration metrics, validate explanation stability
-under systematic perturbations, and complete subgroup
-auditing using adequately supported subgroup samples
-and evaluation procedures. Further experiments should
-also examine naturally occurring distribution shifts
-and broaden the range of datasets and application
-domains.
+through reliability diagrams and explicitly reported
+calibration metrics, investigate explanation stability
+under systematic perturbations, and conduct more
+comprehensive subgroup evaluations using adequately
+supported samples. Further research should also examine
+naturally occurring distribution shifts and extend the
+evaluation framework to additional datasets and
+application domains.
 
 
 
@@ -3334,18 +3335,6 @@ In \textit{Proceedings of the 14th International Joint Conference on Artificial 
 Efron, B., \& Tibshirani, R. (1985).
 The bootstrap method for assessing statistical accuracy.
 \textit{Behaviormetrika, 12}, 1--35.
-
-\bibitem[Nadeau and Bengio(2003)]{nadeau2003}
-Nadeau, C., \& Bengio, Y. (2003).
-Inference for the generalization error.
-\textit{Machine Learning, 52}, 239--281.
-\url{https://doi.org/10.1023/A:1024068626366}
-
-\bibitem[Dem\v{s}ar(2006)]{demsar2006}
-Dem\v{s}ar, J. (2006).
-Statistical comparisons of classifiers over multiple data sets.
-\textit{Journal of Machine Learning Research, 7}, 1--30.
-\url{https://www.jmlr.org/papers/v7/demsar06a.html}
 
 \bibitem[Niculescu-Mizil and Caruana(2005)]{niculescu2005}
 Niculescu-Mizil, A., \& Caruana, R. (2005).

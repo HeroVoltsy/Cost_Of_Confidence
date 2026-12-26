@@ -171,14 +171,8 @@ INPUT /usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 INPUT /usr/share/texlive/texmf-dist/tex/latex/caption/ltcaption.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/caption/ltcaption.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
-INPUT ./WAVE_Cost_of_Confidence_Manuscript.out
-INPUT ./WAVE_Cost_of_Confidence_Manuscript.out
-INPUT WAVE_Cost_of_Confidence_Manuscript.out
-INPUT WAVE_Cost_of_Confidence_Manuscript.out
-OUTPUT WAVE_Cost_of_Confidence_Manuscript.pdf
-INPUT ./WAVE_Cost_of_Confidence_Manuscript.out
-INPUT ./WAVE_Cost_of_Confidence_Manuscript.out
 OUTPUT WAVE_Cost_of_Confidence_Manuscript.out
+OUTPUT WAVE_Cost_of_Confidence_Manuscript.pdf
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmr17.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmbx12.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmr12.tfm
@@ -421,11 +415,6 @@ INPUT ./outputs/model_benchmarking/pareto_analysis/bank_marketing_pareto_frontie
 INPUT ./outputs/model_benchmarking/pareto_analysis/bank_marketing_pareto_frontier.png
 INPUT ./outputs/model_benchmarking/pareto_analysis/bank_marketing_pareto_frontier.png
 INPUT ./outputs/model_benchmarking/pareto_analysis/bank_marketing_pareto_frontier.png
-INPUT ./outputs/statistical_analysis/plots/friedman_omnibus_heatmap.png
-INPUT ./outputs/statistical_analysis/plots/friedman_omnibus_heatmap.png
-INPUT ./outputs/statistical_analysis/plots/friedman_omnibus_heatmap.png
-INPUT ./outputs/statistical_analysis/plots/friedman_omnibus_heatmap.png
-INPUT ./outputs/statistical_analysis/plots/friedman_omnibus_heatmap.png
 INPUT ./outputs/selective_prediction/adult_risk_coverage.png
 INPUT ./outputs/selective_prediction/adult_risk_coverage.png
 INPUT ./outputs/selective_prediction/adult_risk_coverage.png
